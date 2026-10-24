@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "SMX_A (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "SMX_A (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
