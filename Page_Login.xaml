@@ -12,15 +12,18 @@
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Background="Red" Width="120">
             <StackPanel Background="Purple"> <!--Panel contenedor para elementos de usuario -->
                 <TextBlock TextAlignment="Center">Usuario</TextBlock>
-                <TextBox></TextBox>
+                <TextBox x:Name="TextBox_user_login"></TextBox>
             </StackPanel>
             <StackPanel Background="Green" Margin="0,20,0,0"> <!--Panel contenedor para elementos de contraseña -->
                 <TextBlock TextAlignment="Center">Contraseña</TextBlock>
-                <PasswordBox></PasswordBox>
+                <PasswordBox x:Name="TextBox_pass_login"></PasswordBox>
             </StackPanel>
             <StackPanel Background="Black" Margin="0,20,0,0">
-                <Button>Iniciar Sesión</Button>
+                <Button x:Name="btn_login" Click="Btn_iniciar_sesion">Iniciar Sesión</Button>
                
+            </StackPanel>
+            <StackPanel Margin="0,20,0,0">
+                <TextBlock x:Name="ventana_ayuda_login">Mensaje de error</TextBlock> <!--Bloque para mensaje de error -->
             </StackPanel>
         </StackPanel>
     </Grid>

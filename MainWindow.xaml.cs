@@ -42,5 +42,10 @@ namespace SMX_A
         {
             _frame.Navigate(pagina, parametro);
         }
+        public static void Mostrar_Estado(StackPanel Ventana_Estado, Estados.CodigoEstado codigo)
+        {
+            
+
+        }
     }
 }

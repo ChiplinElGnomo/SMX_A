@@ -13,18 +13,45 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+
 
 namespace SMX_A;
 
-/// <summary>
-/// An empty page that can be used on its own or navigated to within a Frame.
-/// </summary>
+
 public sealed partial class Page_Login : Page
 {
     public Page_Login()
     {
         InitializeComponent();
+    }
+    private async void BtnIniciarSesion_Click(object sender, RoutedEventArgs e)
+    {
+        string email = TextBox_user_login.Text.Trim();
+        string password = TextBox_pass_login.Password;
+
+        if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(password))
+        {
+            //Aqui va la logica para cambiar el mensaje de error de ventana_ayuda_login
+            return;
+        }
+        else if (string.IsNullOrWhiteSpace(email))
+        {
+            return;
+        }
+        else if (string.IsNullOrWhiteSpace(password))
+        {
+            return;
+        }
+        btn_login.IsEnabled = false;
+        bool ok = await Firebasethings.IniciarSesionAsync(email, password);
+        
+        if (ok)
+        {
+            //Logica para cerrar la ventana de login, abrir la nueva ventana principal de la app en modo admin.
+        }
+        else
+        {
+            //Mensaje de error al intentar conectar
+        }
     }
 }
