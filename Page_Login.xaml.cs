@@ -36,6 +36,7 @@ public sealed partial class Page_Login : Page
         }
         else if (string.IsNullOrWhiteSpace(email))
         {
+            Estados.Mostrar_Estado(ventana_ayuda_login, Estados.CodigoEstado.UserError);
             return;
         }
         else if (string.IsNullOrWhiteSpace(password))

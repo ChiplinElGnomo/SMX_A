@@ -13,6 +13,7 @@ using System.Runtime.InteropServices.WindowsRuntime;
 using System.Security.Cryptography.X509Certificates;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
+using static SMX_A.Estados;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -42,10 +43,6 @@ namespace SMX_A
         {
             _frame.Navigate(pagina, parametro);
         }
-        public static void Mostrar_Estado(StackPanel Ventana_Estado, Estados.CodigoEstado codigo)
-        {
-            
-
-        }
+        
     }
 }

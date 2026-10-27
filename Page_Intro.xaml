@@ -8,9 +8,13 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid  Background="PaleTurquoise" >
-        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Background="Brown" Width="120">
-            <Button HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,0,0,0" Background="Black"  Height="40" Click="BtnAdmin_Click">Admin</Button>
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="/Recursos/Images/fondo_login.png" 
+                    Stretch="UniformToFill" />
+        </Grid.Background>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"  Width="120">
+            <Button HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,0,0,0" Background="LightCoral"  Height="40" Click="BtnAdmin_Click">Admin</Button>
             <Button HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,15,0,0" Background="Black"  Height="40">Alumno</Button>
         </StackPanel>
     </Grid>

@@ -15,6 +15,7 @@
   </PropertyGroup>
   <ItemGroup>
     <None Remove="Page_Login.xaml" />
+    <None Remove="Recursos\Images\fondo_login.png" />
   </ItemGroup>
   <ItemGroup>
     <Page Remove="App.xaml" />
@@ -28,6 +29,7 @@
     <Content Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
     <Content Include="Assets\StoreLogo.png" />
     <Content Include="Assets\Wide310x150Logo.scale-200.png" />
+    <Content Include="Recursos\Images\fondo_login.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -56,6 +58,9 @@
     <Page Update="Page_Intro.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Recursos\Sounds\" />
   </ItemGroup>
 
   <!--

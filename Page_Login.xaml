@@ -9,21 +9,21 @@
     mc:Ignorable="d">
 
     <Grid  Background="PaleTurquoise" >
-        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Background="Red" Width="120">
-            <StackPanel Background="Purple"> <!--Panel contenedor para elementos de usuario -->
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="120">
+            <StackPanel> <!--Panel contenedor para elementos de usuario -->
                 <TextBlock TextAlignment="Center">Usuario</TextBlock>
                 <TextBox x:Name="TextBox_user_login"></TextBox>
             </StackPanel>
-            <StackPanel Background="Green" Margin="0,20,0,0"> <!--Panel contenedor para elementos de contraseña -->
+            <StackPanel Margin="0,20,0,0"> <!--Panel contenedor para elementos de contraseña -->
                 <TextBlock TextAlignment="Center">Contraseña</TextBlock>
                 <PasswordBox x:Name="TextBox_pass_login"></PasswordBox>
             </StackPanel>
-            <StackPanel Background="Black" Margin="0,20,0,0">
-                <Button x:Name="btn_login" Click="Btn_iniciar_sesion">Iniciar Sesión</Button>
+            <StackPanel Margin="0,20,0,0">
+                <Button x:Name="btn_login" Click="BtnIniciarSesion_Click">Iniciar Sesión</Button>
                
             </StackPanel>
-            <StackPanel Margin="0,20,0,0">
-                <TextBlock x:Name="ventana_ayuda_login">Mensaje de error</TextBlock> <!--Bloque para mensaje de error -->
+            <StackPanel Margin="0,20,0,0" Visibility="Collapsed" x:Name="ventana_ayuda_login">
+                <TextBlock ></TextBlock> <!--Bloque para mensaje de error -->
             </StackPanel>
         </StackPanel>
     </Grid>
