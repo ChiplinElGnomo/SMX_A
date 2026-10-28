@@ -17,15 +17,17 @@ namespace SMX_A
         {
             ConnectionError,
             UserError,
-            PassError
+            PassError,
+            EmptySlotError
         }
         public record InfoEstado(int Id, string Mensaje, Color Color);
 
         private static readonly Dictionary<CodigoEstado, InfoEstado> _tabla = new()
         {
-            [CodigoEstado.ConnectionError] = new InfoEstado(1, "No se pudo conectar", Colors.Orange),
-            [CodigoEstado.UserError] = new InfoEstado(2, "Usuario incorrecto", Colors.Red),
-            [CodigoEstado.PassError] = new InfoEstado(3, "Contraseña incorrecta", Colors.Red),
+            [CodigoEstado.ConnectionError] = new InfoEstado(1, "No se pudo conectar", Colors.Red),
+            [CodigoEstado.UserError] = new InfoEstado(2, "Usuario incorrecto o vacio", Colors.Orange),
+            [CodigoEstado.PassError] = new InfoEstado(3, "Contraseña incorrecta o vacio", Colors.Orange),
+            [CodigoEstado.EmptySlotError] = new InfoEstado(4, "Introduce un usuario y contraseña", Colors.WhiteSmoke),  
         };
 
         public static void Mostrar_Estado(StackPanel Ventana_Estado, CodigoEstado codigo)

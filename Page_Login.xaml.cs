@@ -31,7 +31,7 @@ public sealed partial class Page_Login : Page
 
         if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(password))
         {
-            //Aqui va la logica para cambiar el mensaje de error de ventana_ayuda_login
+            Estados.Mostrar_Estado(ventana_ayuda_login, Estados.CodigoEstado.EmptySlotError);
             return;
         }
         else if (string.IsNullOrWhiteSpace(email))
@@ -41,6 +41,7 @@ public sealed partial class Page_Login : Page
         }
         else if (string.IsNullOrWhiteSpace(password))
         {
+            Estados.Mostrar_Estado(ventana_ayuda_login, Estados.CodigoEstado.PassError);
             return;
         }
         btn_login.IsEnabled = false;
@@ -48,11 +49,17 @@ public sealed partial class Page_Login : Page
         
         if (ok)
         {
-            //Logica para cerrar la ventana de login, abrir la nueva ventana principal de la app en modo admin.
+            var Ventana_Principal = new VentanaPrincipal();
+            Ventana_Principal.Activate();
+            var MainWindow = new MainWindow();
+            MainWindow.Close();
+            
+            
         }
         else
         {
-            //Mensaje de error al intentar conectar
+            Estados.Mostrar_Estado(ventana_ayuda_login, Estados.CodigoEstado.ConnectionError);
         }
+        
     }
 }
