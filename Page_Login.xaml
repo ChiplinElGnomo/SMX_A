@@ -21,8 +21,8 @@
             <StackPanel Margin="0,30,0,0" HorizontalAlignment="Center">
                 <Button x:Name="btn_login" Click="BtnIniciarSesion_Click">Iniciar Sesión</Button> <!--Bloque para boton de iniciar sesion-->
             </StackPanel>
-            <StackPanel Margin="0,20,0,0" Visibility="Collapsed" x:Name="ventana_ayuda_login">
-                <TextBlock></TextBlock> <!--Bloque para mensaje de error -->
+            <StackPanel Margin="0,20,0,0" Visibility="Collapsed" MaxWidth="200" MinHeight="50" x:Name="ventana_ayuda_login">
+                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" TextWrapping="Wrap" ></TextBlock> <!--Bloque para mensaje de error -->
             </StackPanel>
         </StackPanel>
     </Grid>

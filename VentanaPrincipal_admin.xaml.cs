@@ -21,9 +21,9 @@ namespace SMX_A;
 /// <summary>
 /// An empty window that can be used on its own or navigated to within a Frame.
 /// </summary>
-public sealed partial class VentanaPrincipal : Window
+public sealed partial class VentanaPrincipal_admin : Window
 {
-    public VentanaPrincipal()
+    public VentanaPrincipal_admin()
     {
         InitializeComponent();
     }

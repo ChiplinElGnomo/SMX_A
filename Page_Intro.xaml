@@ -39,8 +39,8 @@
 
         </StackPanel>
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"  Width="120">
-            <Button HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,0,0,0"  Height="40" Click="BtnAdmin_Click">Admin</Button>
-            <Button HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,15,0,0" Height="40">Alumno</Button>
+            <Button HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,0,0,0"  Height="40" Click="BtnAdmin_Click" Background="DarkCyan">Admin</Button>
+            <Button HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,15,0,0" Height="40" Background="DarkCyan" Click="BtnAlumno_Click">Alumno</Button>
         </StackPanel>
     </Grid>
 </Page>

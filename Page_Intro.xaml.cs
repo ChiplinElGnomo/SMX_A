@@ -28,4 +28,10 @@ public sealed partial class Page_Intro : Page
     {
         MainWindow.Cambiar_Pagina(typeof(Page_Login));
     }
+    private void BtnAlumno_Click(object sender, RoutedEventArgs e)
+    {
+        var Ventana_Principal_Alumno = new VentanaPrincipal_alumno();
+        Ventana_Principal_Alumno.Activate();
+        MainWindow.VentanaInicial.Close();
+    }
 }

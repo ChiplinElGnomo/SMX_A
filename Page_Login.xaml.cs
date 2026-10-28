@@ -45,14 +45,13 @@ public sealed partial class Page_Login : Page
             return;
         }
         btn_login.IsEnabled = false;
-        /*bool ok = await Firebasethings.IniciarSesionAsync(email, password);
+        bool ok = await Firebasethings.IniciarSesionAsync(email, password);
         
         if (ok)
         {
-            var Ventana_Principal = new VentanaPrincipal();
-            Ventana_Principal.Activate();
-            var MainWindow = new MainWindow();
-            MainWindow.Close();
+            var Ventana_Principal_Admin = new VentanaPrincipal_admin();
+            Ventana_Principal_Admin.Activate();
+            MainWindow.VentanaInicial.Close();
             
             
         }
@@ -60,6 +59,6 @@ public sealed partial class Page_Login : Page
         {
             Estados.Mostrar_Estado(ventana_ayuda_login, Estados.CodigoEstado.ConnectionError);
         }
-        */
+        
     }
 }

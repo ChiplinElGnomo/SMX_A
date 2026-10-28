@@ -16,7 +16,7 @@
   <ItemGroup>
     <None Remove="Page_Login.xaml" />
     <None Remove="Recursos\Images\fondo_login.png" />
-    <None Remove="VentanaPrincipal.xaml" />
+    <None Remove="VentanaPrincipal_alumno.xaml" />
   </ItemGroup>
   <ItemGroup>
     <Page Remove="App.xaml" />
@@ -64,7 +64,12 @@
     <Folder Include="Recursos\Sounds\" />
   </ItemGroup>
   <ItemGroup>
-    <Page Update="VentanaPrincipal.xaml">
+    <Page Update="VentanaPrincipal_alumno.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="VentanaPrincipal_admin.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

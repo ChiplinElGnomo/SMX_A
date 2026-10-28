@@ -8,7 +8,8 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
     Title="SMX_A">
-    <Frame x:Name="FrameContenido"></Frame>
+
+    <Frame x:Name="FrameContenido" RequestedTheme="Light"></Frame>
     
     <Window.SystemBackdrop>
         <MicaBackdrop />

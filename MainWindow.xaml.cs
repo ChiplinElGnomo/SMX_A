@@ -24,9 +24,11 @@ namespace SMX_A
     public sealed partial class MainWindow : Window
     {
         private static Frame _frame = null!;
+        public static MainWindow VentanaInicial { get; private set; } = null!;
         public MainWindow()
         {
             this.InitializeComponent();
+            VentanaInicial = this;
             _frame = FrameContenido;
             _frame.Navigate(typeof(Page_Intro));
             this.AppWindow.Resize(new Windows.Graphics.SizeInt32(450, 600)); //Define el tamaño de la ventana
