@@ -45,7 +45,7 @@ public sealed partial class Page_Login : Page
             return;
         }
         btn_login.IsEnabled = false;
-        bool ok = await Firebasethings.IniciarSesionAsync(email, password);
+        /*bool ok = await Firebasethings.IniciarSesionAsync(email, password);
         
         if (ok)
         {
@@ -60,6 +60,6 @@ public sealed partial class Page_Login : Page
         {
             Estados.Mostrar_Estado(ventana_ayuda_login, Estados.CodigoEstado.ConnectionError);
         }
-        
+        */
     }
 }

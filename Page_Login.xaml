@@ -8,7 +8,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid  Background="PaleTurquoise" >
+    <Grid  Background="Coral" >
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="120">
             <StackPanel> <!--Panel contenedor para elementos de usuario -->
                 <TextBlock TextAlignment="Center">Usuario</TextBlock>
@@ -18,12 +18,11 @@
                 <TextBlock TextAlignment="Center">Contraseña</TextBlock>
                 <PasswordBox x:Name="TextBox_pass_login"></PasswordBox>
             </StackPanel>
-            <StackPanel Margin="0,20,0,0">
-                <Button x:Name="btn_login" Click="BtnIniciarSesion_Click">Iniciar Sesión</Button>
-               
+            <StackPanel Margin="0,30,0,0" HorizontalAlignment="Center">
+                <Button x:Name="btn_login" Click="BtnIniciarSesion_Click">Iniciar Sesión</Button> <!--Bloque para boton de iniciar sesion-->
             </StackPanel>
             <StackPanel Margin="0,20,0,0" Visibility="Collapsed" x:Name="ventana_ayuda_login">
-                <TextBlock ></TextBlock> <!--Bloque para mensaje de error -->
+                <TextBlock></TextBlock> <!--Bloque para mensaje de error -->
             </StackPanel>
         </StackPanel>
     </Grid>
