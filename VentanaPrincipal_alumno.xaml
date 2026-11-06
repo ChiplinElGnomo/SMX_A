@@ -9,8 +9,9 @@
     mc:Ignorable="d"
     Title="VentanaPrincipal_alumno">
 
+    <!-- Activa el efecto translúcido nativo de Windows 11 (Mica) -->
     <Window.SystemBackdrop>
-        <MicaBackdrop />
+        <MicaBackdrop Kind="BaseAlt"/>
     </Window.SystemBackdrop>
 
     <Grid>
@@ -29,26 +30,42 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
-                    <!-- Pestañas -->
+                    <!-- Pestañas (Solo diseño visual, sin eventos de código) -->
                     <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="32" VerticalAlignment="Center">
-                        <!-- Pestaña Activa (Actividades) -->
-                        <StackPanel>
-                            <TextBlock Text="Actividades" FontSize="16" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,8"/>
-                            <!-- Subrayado neón -->
-                            <Rectangle Height="3" Fill="#FF4785" RadiusX="1.5" RadiusY="1.5"/>
-                        </StackPanel>
+                        <Button Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,32,0">
+                            <StackPanel>
+                                <TextBlock Text="Actividades" FontSize="16" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,8"/>
+                                <Rectangle Height="3" Fill="#FF4785" RadiusX="1.5" RadiusY="1.5"/>
+                            </StackPanel>
+                        </Button>
 
-                        <!-- Pestañas Inactivas -->
-                        <TextBlock Text="Examenes" FontSize="16" FontWeight="Medium" Foreground="#888888" VerticalAlignment="Top" Margin="0,0,0,0"/>
-                        <TextBlock Text="Proyectos" FontSize="16" FontWeight="Medium" Foreground="#888888" VerticalAlignment="Top"/>
+                        <Button Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,32,0">
+                            <StackPanel  Background="Transparent">
+                                <TextBlock Text="Examenes" FontSize="16" FontWeight="Medium" Foreground="#888888" Margin="0,0,0,8"/>
+                                <Rectangle Height="3" Fill="Transparent" RadiusX="1.5" RadiusY="1.5"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,32,0">
+                            <StackPanel  Background="Transparent">
+                                <TextBlock Text="Proyectos" FontSize="16" FontWeight="Medium" Foreground="#888888" Margin="0,0,0,8"/>
+                                <Rectangle Height="3" Fill="Transparent" RadiusX="1.5" RadiusY="1.5"/>
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
                 </Grid>
 
-                <!-- Contenedor de las Actividades -->
-                <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="16" VerticalAlignment="Top">
+                <!-- GridView con comportamiento responsivo pero con datos estáticos (sin Data Binding) -->
+                <GridView Grid.Row="1" SelectionMode="None">
+
+                    <GridView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsWrapGrid Orientation="Horizontal" MaximumRowsOrColumns="-1" />
+                        </ItemsPanelTemplate>
+                    </GridView.ItemsPanel>
 
                     <!-- Tarjeta 1: MME (Rosa) -->
-                    <Button Width="176" Height="96" CornerRadius="12" Background="#0FFFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1">
+                    <Button Width="176" Height="96" CornerRadius="12" Background="#0FFFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1" Margin="0,0,16,16">
                         <Button.Resources>
                             <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#20FF4785"/>
                             <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#FFFF4785"/>
@@ -57,7 +74,7 @@
                     </Button>
 
                     <!-- Tarjeta 2: XLPX (Cian) -->
-                    <Button Width="176" Height="96" CornerRadius="12" Background="#0FFFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1">
+                    <Button Width="176" Height="96" CornerRadius="12" Background="#0FFFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1" Margin="0,0,16,16">
                         <Button.Resources>
                             <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#2006B6D4"/>
                             <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#FF06B6D4"/>
@@ -66,7 +83,7 @@
                     </Button>
 
                     <!-- Tarjeta 3: SOM (Amarillo) -->
-                    <Button Width="176" Height="96" CornerRadius="12" Background="#0FFFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1">
+                    <Button Width="176" Height="96" CornerRadius="12" Background="#0FFFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1" Margin="0,0,16,16">
                         <Button.Resources>
                             <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#20EAB308"/>
                             <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#FFEAB308"/>
@@ -75,7 +92,7 @@
                     </Button>
 
                     <!-- Tarjeta 4: IPO (Violeta) -->
-                    <Button Width="176" Height="96" CornerRadius="12" Background="#0FFFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1">
+                    <Button Width="176" Height="96" CornerRadius="12" Background="#0FFFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1" Margin="0,0,16,16">
                         <Button.Resources>
                             <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#208B5CF6"/>
                             <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#FF8B5CF6"/>
@@ -83,9 +100,8 @@
                         <TextBlock Text="IPO" FontSize="20" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Button>
 
-                </StackPanel>
+                </GridView>
             </Grid>
         </Border>
     </Grid>
-
 </Window>
