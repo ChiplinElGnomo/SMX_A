@@ -9,13 +9,13 @@
     mc:Ignorable="d"
     Title="SMX Activities">
 
-    <!-- Activa el efecto translúcido nativo de Windows 11 (Mica) -->
+   
     <Window.SystemBackdrop>
         <MicaBackdrop Kind="BaseAlt"/>
     </Window.SystemBackdrop>
 
     <Grid>
-        <!-- Contenedor principal imitando el panel de cristal -->
+        <!-- Contenedor principal -->
         <Border Margin="40" Background="#0AFFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1" CornerRadius="16">
             <Grid Padding="30">
                 <Grid.RowDefinitions>

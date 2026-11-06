@@ -9,7 +9,7 @@
     mc:Ignorable="d"
     Title="SMX_A">
 
-    <Frame x:Name="FrameContenido" RequestedTheme="Light"></Frame>
+    <Frame x:Name="FrameContenido" RequestedTheme="Dark"></Frame>
     
     <Window.SystemBackdrop>
         <MicaBackdrop />
