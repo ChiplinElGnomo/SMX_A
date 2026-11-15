@@ -18,9 +18,9 @@
     <Grid >
         <Grid.Background>
             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                <GradientStop Color="#E6393F66" Offset="0.0"/>
-                <GradientStop Color="#E64A4A78" Offset="0.55"/>
-                <GradientStop Color="#E65A5384" Offset="1.0"/>
+                <GradientStop Color="#FF1B1E4B" Offset="0.0"/>
+                <GradientStop Color="#FF4B4A92" Offset="0.5"/>
+                <GradientStop Color="#FF9A78C8" Offset="1.0"/>
             </LinearGradientBrush>
         </Grid.Background>
 

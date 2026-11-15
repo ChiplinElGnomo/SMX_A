@@ -7,13 +7,13 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
-    <Border CornerRadius="5" BorderBrush="Red" BorderThickness="2" HorizontalAlignment="Center">
+    <Border CornerRadius="5" BorderBrush="#FFC9B6FF" BorderThickness="2" HorizontalAlignment="Center">
         <Grid x:Name="ContenedorPrincipal" HorizontalAlignment="Center" VerticalAlignment="Top" Padding="10" Width="700" Height="500" CornerRadius="5">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#E6393F66" Offset="0.0"/>
-                    <GradientStop Color="#E64A4A78" Offset="0.55"/>
-                    <GradientStop Color="#E65A5384" Offset="1.0"/>
+                    <GradientStop Color="#FF1B1E4B" Offset="0.0"/>
+                    <GradientStop Color="#FF4B4A92" Offset="0.5"/>
+                    <GradientStop Color="#FF9A78C8" Offset="1.0"/>
                 </LinearGradientBrush>
             </Grid.Background>
 
@@ -25,30 +25,30 @@
             <!-- Fila 0 -->
             <StackPanel x:Name="AlineadorPrincipal" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top" Spacing="50">
 
-                <Border CornerRadius="5" BorderBrush="HotPink" BorderThickness="2" HorizontalAlignment="Center" MaxWidth="550" Padding="5">
+                <Border CornerRadius="5" Background="#FF2A2D66" BorderBrush="#FFFF9DBB" BorderThickness="2" HorizontalAlignment="Center" MaxWidth="550" Padding="5">
                     <TextBlock x:Name="TextTitulo" x:FieldModifier="public" FontSize="30"/>
                 </Border>
 
-                <Border CornerRadius="5" BorderBrush="CornflowerBlue" BorderThickness="2" HorizontalAlignment="Center" MinWidth="100" MinHeight="30" Padding="5">
+                <Border CornerRadius="5" Background="#FF2A2D66" BorderBrush="#FF7FD8E6" BorderThickness="2" HorizontalAlignment="Center" MinWidth="100" MinHeight="30" Padding="5">
                     <TextBlock x:Name="TextAsignatura" x:FieldModifier="public" FontSize="20" HorizontalAlignment="Center"/>
                 </Border>
 
-                <Border CornerRadius="5" BorderBrush="CornflowerBlue" BorderThickness="2" HorizontalAlignment="Center" Padding="5">
+                <Border CornerRadius="5" Background="#FF2A2D66" BorderBrush="#FF7FD8E6" BorderThickness="2" HorizontalAlignment="Center" Padding="5">
                     <TextBlock x:Name="TextUrl" x:FieldModifier="public" FontSize="15">https://insbaixcamp.cat</TextBlock>
                 </Border>
 
                 <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
-                    <Border CornerRadius="5" BorderBrush="MediumPurple" BorderThickness="2" MinWidth="100" Padding="5">
+                    <Border CornerRadius="5" Background="#FF2A2D66" BorderBrush="#FFFFC995" BorderThickness="2" MinWidth="100" Padding="5">
                         <TextBlock x:Name="TextFechaIni" x:FieldModifier="public"/>
                     </Border>
-                    <Border CornerRadius="5" BorderBrush="MediumPurple" BorderThickness="2" MinWidth="100" Padding="5">
+                    <Border CornerRadius="5" Background="#FF2A2D66" BorderBrush="#FFFFC995" BorderThickness="2" MinWidth="100" Padding="5">
                         <TextBlock x:Name="TextFechaEnt" x:FieldModifier="public"/>
                     </Border>
                 </StackPanel>
             </StackPanel>
 
             <!-- Fila 1 -->
-            <Border Grid.Row="1" Margin="0,50,0,0" CornerRadius="5" BorderBrush="HotPink" BorderThickness="2" Padding="5">
+            <Border Grid.Row="1" Margin="0,50,0,0" CornerRadius="5" Background="#FF2A2D66" BorderBrush="#FFFF9DBB" BorderThickness="2" Padding="5">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <TextBlock x:Name="TextDescripcion" x:FieldModifier="public" TextWrapping="Wrap">Descripcion</TextBlock>
                 </ScrollViewer>
