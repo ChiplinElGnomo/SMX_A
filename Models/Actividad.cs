@@ -1,5 +1,6 @@
 ﻿using Microsoft.UI;
 using Microsoft.UI.Xaml.Media;
+using System;
 using Windows.UI;
 
 namespace SMX_A.Models
@@ -8,8 +9,9 @@ namespace SMX_A.Models
     {
         public string Titulo { get; set; }
         public string Asignatura { get; set; }
-        public string FechaInicio { get; set; }
-        public string FechaEntrega { get; set; }
+        public string Url { get; set; }
+        public DateTime FechaInicio { get; set; }
+        public DateTime FechaEntrega { get; set; }
         public string Descripcion { get; set; }
 
         public SolidColorBrush ColorBorde

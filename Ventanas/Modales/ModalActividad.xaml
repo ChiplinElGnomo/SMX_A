@@ -34,15 +34,15 @@
                 </Border>
 
                 <Border CornerRadius="5" Background="#FF2A2D66" BorderBrush="#FF7FD8E6" BorderThickness="2" HorizontalAlignment="Center" Padding="5">
-                    <TextBlock x:Name="TextUrl" x:FieldModifier="public" FontSize="15">https://insbaixcamp.cat</TextBlock>
+                    <TextBlock x:Name="TextUrl" x:FieldModifier="public" FontSize="15"></TextBlock>
                 </Border>
 
                 <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
                     <Border CornerRadius="5" Background="#FF2A2D66" BorderBrush="#FFFFC995" BorderThickness="2" MinWidth="100" Padding="5">
-                        <TextBlock x:Name="TextFechaIni" x:FieldModifier="public"/>
+                        <TextBlock x:Name="TextFechaIni" x:FieldModifier="public" HorizontalAlignment="Center"/>
                     </Border>
                     <Border CornerRadius="5" Background="#FF2A2D66" BorderBrush="#FFFFC995" BorderThickness="2" MinWidth="100" Padding="5">
-                        <TextBlock x:Name="TextFechaEnt" x:FieldModifier="public"/>
+                        <TextBlock x:Name="TextFechaEnt" x:FieldModifier="public" HorizontalAlignment="Center"/>
                     </Border>
                 </StackPanel>
             </StackPanel>
