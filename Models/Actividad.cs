@@ -1,8 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.UI;
+using Microsoft.UI.Xaml.Media;
+using Windows.UI;
 
 namespace SMX_A.Models
 {
@@ -10,10 +8,36 @@ namespace SMX_A.Models
     {
         public string Titulo { get; set; }
         public string Asignatura { get; set; }
-        public string FechaInicio { get; set; } 
+        public string FechaInicio { get; set; }
         public string FechaEntrega { get; set; }
-        public string Descripcion { get; set; } 
+        public string Descripcion { get; set; }
 
-        
+        public SolidColorBrush ColorBorde
+        {
+            get
+            {
+                return Asignatura switch
+                {
+                    "SOM" => new SolidColorBrush(Color.FromArgb(255, 0, 180, 255)),
+                    "MME" => new SolidColorBrush(Color.FromArgb(255, 255, 80, 150)),
+                    "XLPX" => new SolidColorBrush(Color.FromArgb(255, 80, 220, 120)),
+                    _ => new SolidColorBrush(Colors.Gray)
+                };
+            }
+        }
+
+        public SolidColorBrush ColorBrillo
+        {
+            get
+            {
+                return Asignatura switch
+                {
+                    "SOM" => new SolidColorBrush(Color.FromArgb(50, 0, 180, 255)),
+                    "MME" => new SolidColorBrush(Color.FromArgb(50, 255, 80, 150)),
+                    "XLPX" => new SolidColorBrush(Color.FromArgb(50, 80, 220, 120)),
+                    _ => new SolidColorBrush(Color.FromArgb(40, 150, 150, 150))
+                };
+            }
+        }
     }
 }

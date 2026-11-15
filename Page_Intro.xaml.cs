@@ -30,7 +30,7 @@ public sealed partial class Page_Intro : Page
     }
     private void BtnAlumno_Click(object sender, RoutedEventArgs e)
     {
-        var Ventana_Principal_Alumno = new VentanaPrincipal_alumno();
+        var Ventana_Principal_Alumno = new Ventanas.VentanaPrincipal_alumno();
         Ventana_Principal_Alumno.Activate();
         MainWindow.VentanaInicial.Close();
     }

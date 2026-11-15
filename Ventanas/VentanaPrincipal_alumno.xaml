@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="SMX_A.Ventanas.VentanaPrincipal_alumno"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SMX_A.Ventanas"
+    xmlns:models="using:SMX_A.Models"
+    xmlns:modales="using:SMX_A.Ventanas.Modales"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="VentanaPrincipal_alumno">
+
+    <!-- Activa el efecto translúcido nativo de Windows 11 (Mica) -->
+    
+
+    <!-- Degradado suave índigo-malva semitransparente: deja pasar un poco de Mica y evita el negro profundo -->
+    <Grid >
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#E6393F66" Offset="0.0"/>
+                <GradientStop Color="#E64A4A78" Offset="0.55"/>
+                <GradientStop Color="#E65A5384" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <!-- Contenedor principal imitando el panel de cristal -->
+        <Border Margin="40" Background="#17FFFFFF" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="16">
+
+            <Grid Padding="18,30,18,18">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+
+                <!-- Header: Pestañas y Botón Añadir -->
+                <Grid Grid.Row="0" Margin="0,0,0,40">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Pestañas (Solo diseño visual, sin eventos de código) -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="32" VerticalAlignment="Center">
+                        <Button Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,32,0">
+                            <StackPanel>
+                                <TextBlock Text="Actividades" FontSize="16" FontWeight="SemiBold" Foreground="#F4F1FB" Margin="0,0,0,8"/>
+                                <Rectangle Height="3" Fill="#FF9DBB" RadiusX="1.5" RadiusY="1.5"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,32,0">
+                            <StackPanel  Background="Transparent">
+                                <TextBlock Text="Examenes" FontSize="16" FontWeight="Medium" Foreground="#B4B8D6" Margin="0,0,0,8"/>
+                                <Rectangle Height="3" Fill="Transparent" RadiusX="1.5" RadiusY="1.5"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,32,0">
+                            <StackPanel  Background="Transparent">
+                                <TextBlock Text="Proyectos" FontSize="16" FontWeight="Medium" Foreground="#B4B8D6" Margin="0,0,0,8"/>
+                                <Rectangle Height="3" Fill="Transparent" RadiusX="1.5" RadiusY="1.5"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <!-- GridView con comportamiento responsivo pero con datos estáticos (sin Data Binding) -->
+                <GridView x:Name="GridActividades" Grid.Row="1" SelectionMode="None" Padding="12" Margin="12">
+                    <GridView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsWrapGrid Orientation="Horizontal" MaximumRowsOrColumns="-1" />
+                        </ItemsPanelTemplate>
+                    </GridView.ItemsPanel>
+                    <GridView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Actividad">
+                            <Button Width="176" Height="96" CornerRadius="12" Margin="6,6,6,6" Padding="0" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Click="Actividad_Button_Click" >
+
+                                <Border CornerRadius="12" Background="#24FFFFFF" BorderBrush="{x:Bind ColorBorde}" BorderThickness="1" PointerEntered="BotonActividad_PointerEntered" PointerExited="BotonActividad_PointerExited">
+                                    <TextBlock Text="{x:Bind Asignatura}" FontSize="20" FontWeight="Bold" Foreground="#F4F1FB" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Button>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+
+                </GridView>
+            </Grid>
+        </Border>
+        <Grid x:Name="ContenedorModal" Visibility="Collapsed">
+            <modales:ModalActividad x:Name="VentanaModal" HorizontalAlignment="Center" VerticalAlignment="Center"></modales:ModalActividad>
+        </Grid>
+    </Grid>
+    
+</Window>

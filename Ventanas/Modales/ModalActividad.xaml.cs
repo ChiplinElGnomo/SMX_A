@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using SMX_A.Models;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,19 +14,23 @@ using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
 
-namespace SMX_A
+
+namespace SMX_A.Ventanas.Modales
 {
-    /// <summary>
-    /// An empty window that can be used on its own or navigated to within a Frame.
-    /// </summary>
-    public sealed partial class VentanaPrincipal_alumno : Window
+    public sealed partial class ModalActividad : UserControl
     {
-        public VentanaPrincipal_alumno()
+        public event EventHandler? Cerrar;
+        public ModalActividad()
         {
             InitializeComponent();
         }
+        private void Cerrar_Click(object sender, RoutedEventArgs e)
+        {
+            Cerrar?.Invoke(this, EventArgs.Empty);
+        }
+
+
     }
+
 }
