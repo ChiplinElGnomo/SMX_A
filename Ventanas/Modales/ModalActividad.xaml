@@ -8,57 +8,53 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
     <Border CornerRadius="5" BorderBrush="Red" BorderThickness="2" HorizontalAlignment="Center">
-    <Grid x:Name="ContenedorPrincipal" HorizontalAlignment="Center" VerticalAlignment="Top" Padding="10" Width="700" Height="500" CornerRadius="5">
-        <Grid.Background>
-            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                <GradientStop Color="#E6393F66" Offset="0.0"/>
-                <GradientStop Color="#E64A4A78" Offset="0.55"/>
-                <GradientStop Color="#E65A5384" Offset="1.0"/>
-            </LinearGradientBrush>
-        </Grid.Background>
-        <Button HorizontalAlignment="Right" VerticalAlignment="Top" Background="Transparent" Click="Cerrar_Click">X</Button>
-        <StackPanel x:Name="AlineadorPrincipal" HorizontalAlignment="Center" VerticalAlignment="Top" Spacing="50">
+        <Grid x:Name="ContenedorPrincipal" HorizontalAlignment="Center" VerticalAlignment="Top" Padding="10" Width="700" Height="500" CornerRadius="5">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#E6393F66" Offset="0.0"/>
+                    <GradientStop Color="#E64A4A78" Offset="0.55"/>
+                    <GradientStop Color="#E65A5384" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Fila 0 -->
+            <StackPanel x:Name="AlineadorPrincipal" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top" Spacing="50">
 
                 <Border CornerRadius="5" BorderBrush="HotPink" BorderThickness="2" HorizontalAlignment="Center" MaxWidth="550" Padding="5">
-                <StackPanel HorizontalAlignment="Center">
-                    <TextBlock x:Name="TextTitulo" x:FieldModifier="public" FontSize="30"></TextBlock>
-                </StackPanel>
-            </Border>
+                    <TextBlock x:Name="TextTitulo" x:FieldModifier="public" FontSize="30"/>
+                </Border>
 
                 <Border CornerRadius="5" BorderBrush="CornflowerBlue" BorderThickness="2" HorizontalAlignment="Center" MinWidth="100" MinHeight="30" Padding="5">
-                <StackPanel HorizontalAlignment="Center">
-                    <TextBlock x:Name="TextAsignatura" x:FieldModifier="public" FontSize="20"></TextBlock>
-                </StackPanel>
-            </Border>
+                    <TextBlock x:Name="TextAsignatura" x:FieldModifier="public" FontSize="20" HorizontalAlignment="Center"/>
+                </Border>
 
                 <Border CornerRadius="5" BorderBrush="CornflowerBlue" BorderThickness="2" HorizontalAlignment="Center" Padding="5">
-                <StackPanel HorizontalAlignment="Center">
-                        <TextBlock x:Name="TextUrl" x:FieldModifier="public" FontSize="15">https://insbaixcamp.cat</TextBlock>
-                </StackPanel>
-            </Border>
+                    <TextBlock x:Name="TextUrl" x:FieldModifier="public" FontSize="15">https://insbaixcamp.cat</TextBlock>
+                </Border>
 
-            
-            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
-                    <Border CornerRadius="5" BorderBrush="MediumPurple" BorderThickness="2" MinWidth="100" HorizontalAlignment="Center" Padding="5">
-                    <StackPanel>
-                        <TextBlock x:Name="TextFechaIni" x:FieldModifier="public"></TextBlock>
-                    </StackPanel>
-                </Border>
+                <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
                     <Border CornerRadius="5" BorderBrush="MediumPurple" BorderThickness="2" MinWidth="100" Padding="5">
-                    <StackPanel>
-                        <TextBlock x:Name="TextFechaEnt" x:FieldModifier="public"></TextBlock>
-                    </StackPanel>
-                </Border>
+                        <TextBlock x:Name="TextFechaIni" x:FieldModifier="public"/>
+                    </Border>
+                    <Border CornerRadius="5" BorderBrush="MediumPurple" BorderThickness="2" MinWidth="100" Padding="5">
+                        <TextBlock x:Name="TextFechaEnt" x:FieldModifier="public"/>
+                    </Border>
+                </StackPanel>
             </StackPanel>
 
-                <Border CornerRadius="5" BorderBrush="HotPink" BorderThickness="2" Padding="5">
-                <StackPanel HorizontalAlignment="Center" Width="650" Height="100" Margin="8,8,8,8">
+            <!-- Fila 1 -->
+            <Border Grid.Row="1" Margin="0,50,0,0" CornerRadius="5" BorderBrush="HotPink" BorderThickness="2" Padding="5">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <TextBlock x:Name="TextDescripcion" x:FieldModifier="public" TextWrapping="Wrap">Descripcion</TextBlock>
-                </StackPanel>
+                </ScrollViewer>
             </Border>
-            
-        </StackPanel>
-       
-    </Grid>
+
+            <Button Grid.RowSpan="2" HorizontalAlignment="Right" VerticalAlignment="Top" Background="Transparent" Click="Cerrar_Click">X</Button>
+        </Grid>
     </Border>
 </UserControl>
