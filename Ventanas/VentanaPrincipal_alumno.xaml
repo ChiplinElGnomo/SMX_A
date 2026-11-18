@@ -77,7 +77,7 @@
                         <DataTemplate x:DataType="models:Actividad">
                             <Button Width="176" Height="96" CornerRadius="12" Margin="6,6,6,6" Padding="0" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Click="Actividad_Button_Click" >
 
-                                <Border CornerRadius="12" Background="#24FFFFFF" BorderBrush="{x:Bind ColorBorde}" BorderThickness="1" PointerEntered="BotonActividad_PointerEntered" PointerExited="BotonActividad_PointerExited">
+                                <Border CornerRadius="12" Background="#24FFFFFF" BorderBrush="{x:Bind ColorBorde}" BorderThickness="1.7" PointerEntered="BotonActividad_PointerEntered" PointerExited="BotonActividad_PointerExited">
                                     <TextBlock Text="{x:Bind Asignatura}" FontSize="20" FontWeight="Bold" Foreground="#F4F1FB" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Button>
