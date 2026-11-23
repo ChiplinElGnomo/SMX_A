@@ -19,6 +19,16 @@ namespace SMX_A.Ventanas
             this.InitializeComponent();
             CargarActividades();
             VentanaModal.Cerrar += Modal_Cerrar;
+
+            if (Firebasethings.HaySesion)
+            {
+                btn_añadir.Visibility = Visibility.Visible;
+                 
+            }
+            else
+            {
+                
+            }
         }
 
         private async void CargarActividades()
@@ -71,6 +81,14 @@ namespace SMX_A.Ventanas
         private void Modal_Cerrar(object? sender, EventArgs e)
         {
             ContenedorModal.Visibility = Visibility.Collapsed;
+        }
+
+        private void Btn_actividad_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button boton && !Firebasethings.HaySesion == false)
+            {
+                boton.ContextFlyout = null;
+            }
         }
     }
 }

@@ -39,8 +39,8 @@ public sealed partial class Page_Login : Page
         
         if (ok)
         {
-            var Ventana_Principal_Admin = new Ventanas.VentanaPrincipal_admin();
-            Ventana_Principal_Admin.Activate();
+            var Ventana_Principal_alumno = new Ventanas.VentanaPrincipal_alumno();
+            Ventana_Principal_alumno.Activate();
             MainWindow.VentanaInicial.Close();
             
             

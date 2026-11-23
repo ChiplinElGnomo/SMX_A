@@ -11,7 +11,6 @@
     mc:Ignorable="d"
     Title="VentanaPrincipal_alumno">
 
-    <!-- Activa el efecto translúcido nativo de Windows 11 (Mica) -->
     
 
     <!-- Degradado suave índigo-malva semitransparente: deja pasar un poco de Mica y evita el negro profundo -->
@@ -41,14 +40,20 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
-                    <!-- Pestañas (Solo diseño visual, sin eventos de código) -->
+                    <!--Boton de añadir-->
+                    <StackPanel>
+                        <Button x:Name="btn_añadir" HorizontalAlignment="Right" Visibility="Collapsed">Añadir</Button> 
+                    </StackPanel>
+                    <!-- Pestañas -->
                     <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="32" VerticalAlignment="Center">
+                        
                         <Button Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,32,0">
                             <StackPanel>
                                 <TextBlock Text="Actividades" FontSize="16" FontWeight="SemiBold" Foreground="#F4F1FB" Margin="0,0,0,8"/>
                                 <Rectangle Height="3" Fill="#FF9DBB" RadiusX="1.5" RadiusY="1.5"/>
                             </StackPanel>
                         </Button>
+                        
 
                         <Button Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,32,0">
                             <StackPanel  Background="Transparent">
@@ -63,10 +68,11 @@
                                 <Rectangle Height="3" Fill="Transparent" RadiusX="1.5" RadiusY="1.5"/>
                             </StackPanel>
                         </Button>
+                        
                     </StackPanel>
                 </Grid>
 
-                <!-- GridView con comportamiento responsivo pero con datos estáticos (sin Data Binding) -->
+                <!-- GridView para las actividades -->
                 <GridView x:Name="GridActividades" Grid.Row="1" SelectionMode="None" Padding="12" Margin="12">
                     <GridView.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -74,9 +80,14 @@
                         </ItemsPanelTemplate>
                     </GridView.ItemsPanel>
                     <GridView.ItemTemplate>
-                        <DataTemplate x:DataType="models:Actividad">
-                            <Button Width="176" Height="96" CornerRadius="12" Margin="6,6,6,6" Padding="0" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Click="Actividad_Button_Click" >
-
+                        <DataTemplate x:DataType="models:Actividad" x:Name="template_actividad">
+                            <Button x:Name="Btn_actividad" Width="176" Height="96" CornerRadius="12" Margin="6,6,6,6" Padding="0" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Click="Actividad_Button_Click">
+                                <Button.ContextFlyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Editar"></MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="Eliminar"></MenuFlyoutItem>
+                                    </MenuFlyout>
+                                </Button.ContextFlyout>
                                 <Border CornerRadius="12" Background="#24FFFFFF" BorderBrush="{x:Bind ColorBorde}" BorderThickness="1.7" PointerEntered="BotonActividad_PointerEntered" PointerExited="BotonActividad_PointerExited">
                                     <TextBlock Text="{x:Bind Asignatura}" FontSize="20" FontWeight="Bold" Foreground="#F4F1FB" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
