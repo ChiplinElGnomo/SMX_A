@@ -7,8 +7,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using Windows.UI;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+
 
 namespace SMX_A.Ventanas
 {
@@ -20,15 +19,7 @@ namespace SMX_A.Ventanas
             CargarActividades();
             VentanaModal.Cerrar += Modal_Cerrar;
 
-            if (Firebasethings.HaySesion)
-            {
-                btn_añadir.Visibility = Visibility.Visible;
-                 
-            }
-            else
-            {
-                
-            }
+           
         }
 
         private async void CargarActividades()
@@ -83,12 +74,6 @@ namespace SMX_A.Ventanas
             ContenedorModal.Visibility = Visibility.Collapsed;
         }
 
-        private void Btn_actividad_Loaded(object sender, RoutedEventArgs e)
-        {
-            if (sender is Button boton && !Firebasethings.HaySesion == false)
-            {
-                boton.ContextFlyout = null;
-            }
-        }
+        
     }
 }

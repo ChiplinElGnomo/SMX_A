@@ -40,10 +40,7 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
-                    <!--Boton de añadir-->
-                    <StackPanel>
-                        <Button x:Name="btn_añadir" HorizontalAlignment="Right" Visibility="Collapsed">Añadir</Button> 
-                    </StackPanel>
+                  
                     <!-- Pestañas -->
                     <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="32" VerticalAlignment="Center">
                         

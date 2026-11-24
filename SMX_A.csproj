@@ -18,6 +18,8 @@
     <None Remove="Recursos\Images\fondo_login.png" />
     <None Remove="VentanaPrincipal_alumno.xaml" />
     <None Remove="Ventanas\Modales\ModalActividad.xaml" />
+    <None Remove="Ventanas\Modales\Modal_Añadir.xaml" />
+    <None Remove="Ventanas\VentanaPrincipal_admin.xaml" />
   </ItemGroup>
   <ItemGroup>
     <Page Remove="App.xaml" />
@@ -63,6 +65,16 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Recursos\Sounds\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Ventanas\Modales\Modal_Añadir.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Ventanas\VentanaPrincipal_admin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Ventanas\Modales\ModalActividad.xaml">
