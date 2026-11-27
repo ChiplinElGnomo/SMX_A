@@ -7,13 +7,14 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
-    <Border CornerRadius="5" BorderBrush="#FFC9B6FF" BorderThickness="2" HorizontalAlignment="Center">
-        <Grid x:Name="ContenedorPrincipal" HorizontalAlignment="Center" VerticalAlignment="Top" Padding="10" Width="700" Height="500" CornerRadius="5">
+
+    <Border CornerRadius="16" BorderBrush="#33FFFFFF" BorderThickness="1" HorizontalAlignment="Center">
+        <Grid x:Name="ContenedorPrincipal" HorizontalAlignment="Center" VerticalAlignment="Top" Padding="24" Width="700" Height="500" CornerRadius="16">
             <Grid.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                     <GradientStop Color="#FF1B1E4B" Offset="0.0"/>
-                    <GradientStop Color="#FF4B4A92" Offset="0.5"/>
-                    <GradientStop Color="#FF9A78C8" Offset="1.0"/>
+                    <GradientStop Color="#FF3B3678" Offset="0.5"/>
+                    <GradientStop Color="#FF7B5FB5" Offset="1.0"/>
                 </LinearGradientBrush>
             </Grid.Background>
 
@@ -23,38 +24,103 @@
             </Grid.RowDefinitions>
 
             <!-- Fila 0 -->
-            <StackPanel x:Name="AlineadorPrincipal" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top" Spacing="50">
+            <StackPanel x:Name="AlineadorPrincipal" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Top" Spacing="14">
 
-                <Border CornerRadius="5" Background="#FF2A2D66" BorderBrush="#FFFF9DBB" BorderThickness="2" HorizontalAlignment="Center" MaxWidth="550" Padding="5">
-                    <TextBlock x:Name="TextTitulo" x:FieldModifier="public" FontSize="30"/>
+                <!-- Chip asignatura -->
+                <Border CornerRadius="14" Background="#1AFFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1"
+                        HorizontalAlignment="Left" Padding="10,4">
+                    <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                        <Ellipse Width="6" Height="6" Fill="#FF7FD8E6" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TextAsignatura" x:FieldModifier="public" FontSize="12" FontWeight="Bold"
+                                   Foreground="#FFE6E6FA" VerticalAlignment="Center"/>
+                    </StackPanel>
                 </Border>
 
-                <Border CornerRadius="5" Background="#FF2A2D66" BorderBrush="#FF7FD8E6" BorderThickness="2" HorizontalAlignment="Center" MinWidth="100" MinHeight="30" Padding="5">
-                    <TextBlock x:Name="TextAsignatura" x:FieldModifier="public" FontSize="20" HorizontalAlignment="Center"/>
-                </Border>
+                <!-- Título -->
+                <TextBlock x:Name="TextTitulo" x:FieldModifier="public" FontSize="34" FontWeight="Bold"
+                           Foreground="White" TextTrimming="CharacterEllipsis" MaxWidth="560" HorizontalAlignment="Left"/>
 
-                <Border CornerRadius="5" Background="#FF2A2D66" BorderBrush="#FF7FD8E6" BorderThickness="2" HorizontalAlignment="Center" Padding="5">
-                    <TextBlock x:Name="TextUrl" x:FieldModifier="public" FontSize="15"></TextBlock>
-                </Border>
+                <!-- Tarjetas: enlace / inicio / fin -->
+                <Grid ColumnSpacing="12" Margin="0,6,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
 
-                <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
-                    <Border CornerRadius="5" Background="#FF2A2D66" BorderBrush="#FFFFC995" BorderThickness="2" MinWidth="100" Padding="5">
-                        <TextBlock x:Name="TextFechaIni" x:FieldModifier="public" HorizontalAlignment="Center"/>
+                    <!-- Enlace -->
+                    <Border Grid.Column="0" CornerRadius="12" Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1" Padding="12,10">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Width="36" Height="36" CornerRadius="8" Background="#26FFFFFF" VerticalAlignment="Center">
+                                <FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE71B;" FontSize="15" Foreground="#FFE6E6FA"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="ENLACE DE REFERENCIA" FontSize="10" FontWeight="Bold" Foreground="#FFB4B0E0"/>
+                                <TextBlock x:Name="TextUrl" x:FieldModifier="public" FontSize="14" FontWeight="Bold"
+                                           Foreground="White" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                            <FontIcon Grid.Column="2" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE8A7;" FontSize="13"
+                                      Foreground="#FFE6E6FA" VerticalAlignment="Center"/>
+                        </Grid>
                     </Border>
-                    <Border CornerRadius="5" Background="#FF2A2D66" BorderBrush="#FFFFC995" BorderThickness="2" MinWidth="100" Padding="5">
-                        <TextBlock x:Name="TextFechaEnt" x:FieldModifier="public" HorizontalAlignment="Center"/>
+
+                    <!-- Inicio -->
+                    <Border Grid.Column="1" CornerRadius="12" Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1" Padding="12,10">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Border Width="36" Height="36" CornerRadius="8" Background="#26FFFFFF" VerticalAlignment="Center">
+                                <FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE787;" FontSize="15" Foreground="#FFE6E6FA"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="INICIO" FontSize="10" FontWeight="Bold" Foreground="#FFB4B0E0"/>
+                                <TextBlock x:Name="TextFechaIni" x:FieldModifier="public" FontSize="14" FontWeight="Bold" Foreground="White"/>
+                            </StackPanel>
+                        </StackPanel>
                     </Border>
-                </StackPanel>
+
+                    <!-- Fin -->
+                    <Border Grid.Column="2" CornerRadius="12" Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1" Padding="12,10">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Border Width="36" Height="36" CornerRadius="8" Background="#26FFFFFF" VerticalAlignment="Center">
+                                <FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE121;" FontSize="15" Foreground="#FFE6E6FA"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="FIN" FontSize="10" FontWeight="Bold" Foreground="#FFB4B0E0"/>
+                                <TextBlock x:Name="TextFechaEnt" x:FieldModifier="public" FontSize="14" FontWeight="Bold" Foreground="White"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
             </StackPanel>
 
-            <!-- Fila 1 -->
-            <Border Grid.Row="1" Margin="0,50,0,0" CornerRadius="5" Background="#FF2A2D66" BorderBrush="#FFFF9DBB" BorderThickness="2" Padding="5">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <TextBlock x:Name="TextDescripcion" x:FieldModifier="public" TextWrapping="Wrap">Descripcion</TextBlock>
-                </ScrollViewer>
+            <!-- Fila 1: Descripción -->
+            <Border Grid.Row="1" Margin="0,18,0,0" CornerRadius="12" Background="#33000000" BorderBrush="#26FFFFFF" BorderThickness="1" Padding="18,14">
+                <Grid RowSpacing="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8">
+                        <FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE8E4;" FontSize="12" Foreground="#FFB4B0E0" VerticalAlignment="Center"/>
+                        <TextBlock Text="DESCRIPCIÓN" FontSize="12" FontWeight="Bold" Foreground="#FFB4B0E0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="TextDescripcion" x:FieldModifier="public" TextWrapping="Wrap" FontSize="14" Foreground="White"/>
+                    </ScrollViewer>
+                </Grid>
             </Border>
 
-            <Button Grid.RowSpan="2" HorizontalAlignment="Right" VerticalAlignment="Top" Background="Transparent" Click="Cerrar_Click">X</Button>
+            <!-- Botón cerrar -->
+            <Button Grid.RowSpan="2" HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Width="40" Height="40" Padding="0" CornerRadius="10"
+                    Background="#26FFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1"
+                    Click="Cerrar_Click">
+                <FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE711;" FontSize="14" Foreground="#FFE6E6FA"/>
+            </Button>
         </Grid>
     </Border>
 </UserControl>

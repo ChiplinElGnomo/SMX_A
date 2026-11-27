@@ -43,7 +43,7 @@
 
                     <!--Boton de añadir-->
                     <StackPanel>
-                        <Button x:Name="btn_añadir" HorizontalAlignment="Right" Visibility="Visible">Añadir</Button>
+                        <Button x:Name="btn_añadir" HorizontalAlignment="Right" Visibility="Visible" Click="Actividad_Button_Click">Añadir</Button>
                     </StackPanel>
                     <!-- Pestañas -->
                     <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="32" VerticalAlignment="Center">
@@ -99,8 +99,11 @@
                 </GridView>
             </Grid>
         </Border>
-        <Grid x:Name="ContenedorModal" Visibility="Collapsed">
+        <Grid x:Name="Contenedor_Modal_Actividad" Visibility="Collapsed">
             <modales:ModalActividad x:Name="VentanaModal" HorizontalAlignment="Center" VerticalAlignment="Center"></modales:ModalActividad>
+        </Grid>
+        <Grid x:Name="Contenedor_Modal_Añadir" Visibility="Collapsed">
+            <modales:Modal_Añadir x:Name="Modal_Añadir" HorizontalAlignment="Center" VerticalAlignment="Center"></modales:Modal_Añadir>
         </Grid>
     </Grid>
 </Window>

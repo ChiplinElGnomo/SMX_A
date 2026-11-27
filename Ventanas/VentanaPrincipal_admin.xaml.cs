@@ -18,6 +18,7 @@ namespace SMX_A.Ventanas
             this.InitializeComponent();
             CargarActividades();
             VentanaModal.Cerrar += Modal_Cerrar;
+            Modal_Añadir.Cerrar += Modal_Cerrar;
 
 
         }
@@ -48,7 +49,7 @@ namespace SMX_A.Ventanas
         {
             if (sender is Border borde && borde.DataContext is Actividad actividad)
             {
-                // 0x24 = mismo valor que el fondo de la tarjeta en el XAML (#24FFFFFF)
+                
                 borde.Background = new SolidColorBrush(Color.FromArgb(0x24, 255, 255, 255));
                 borde.BorderBrush = actividad.ColorBorde;
             }
@@ -64,16 +65,26 @@ namespace SMX_A.Ventanas
                 VentanaModal.TextFechaEnt.Text = actividad.FechaEntrega.ToString("dd/MM/d");
                 VentanaModal.TextDescripcion.Text = actividad.Descripcion ?? "";
 
-                ContenedorModal.Visibility = Visibility.Visible;
+                Contenedor_Modal_Actividad.Visibility = Visibility.Visible;
+            }
+            if (sender is Button btn_añadir) { 
+                Contenedor_Modal_Añadir.Visibility = Visibility.Visible;
             }
         }
 
 
         private void Modal_Cerrar(object? sender, EventArgs e)
         {
-            ContenedorModal.Visibility = Visibility.Collapsed;
+            if (sender == VentanaModal)
+            {
+                Contenedor_Modal_Actividad.Visibility = Visibility.Collapsed;
+            }
+            else if (sender == Modal_Añadir)
+            {
+                Contenedor_Modal_Actividad.Visibility = Visibility.Collapsed;
+            }
         }
 
-        
+
     }
 }
