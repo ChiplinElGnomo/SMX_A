@@ -85,7 +85,7 @@
                         <Run Text="ASIGNATURA"/><Run Text=" *" Foreground="#FF7FD8E6"/>
                     </TextBlock>
                     <TextBox PlaceholderText="Ej. SOM" CornerRadius="10" Padding="14,10"
-                             HorizontalAlignment="Stretch"/>
+                             HorizontalAlignment="Stretch" x:Name="Añadir_valor_asig"/>
                 </StackPanel>
             </Grid>
 
@@ -146,8 +146,6 @@
                                   Foreground="#FFD6D3F5" VerticalAlignment="Center"/>
                         <TextBlock Text="DESCRIPCIÓN" FontSize="11" FontWeight="Bold" Foreground="#FFD6D3F5" VerticalAlignment="Center"/>
                     </StackPanel>
-                    <TextBlock Text="0 caracteres" FontSize="10" Foreground="#FFB4B0E0"
-                               HorizontalAlignment="Right" VerticalAlignment="Center"/>
                 </Grid>
 
                 <TextBox Grid.Row="1" AcceptsReturn="True" TextWrapping="Wrap" CornerRadius="10" Padding="16,14"

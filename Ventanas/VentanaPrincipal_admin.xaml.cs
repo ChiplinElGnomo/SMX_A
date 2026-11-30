@@ -67,7 +67,7 @@ namespace SMX_A.Ventanas
 
                 Contenedor_Modal_Actividad.Visibility = Visibility.Visible;
             }
-            if (sender is Button btn_añadir) { 
+            else if (sender is Button btn_añadir) { 
                 Contenedor_Modal_Añadir.Visibility = Visibility.Visible;
             }
         }
@@ -81,7 +81,7 @@ namespace SMX_A.Ventanas
             }
             else if (sender == Modal_Añadir)
             {
-                Contenedor_Modal_Actividad.Visibility = Visibility.Collapsed;
+                Contenedor_Modal_Añadir.Visibility = Visibility.Collapsed;
             }
         }
 
