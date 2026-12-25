@@ -74,9 +74,9 @@
 
                 <StackPanel Grid.Column="0" Spacing="8">
                     <TextBlock FontSize="11" FontWeight="Bold" Foreground="#FFD6D3F5">
-                        <Run Text="TÍTULO"/><Run Text=" *" Foreground="#FF7FD8E6"/>
+                        <Run Text="TÍTULO"/><Run Text=" *" Foreground="#FF7FD8E6"/>                                             <!--Bloque Titulo-->
                     </TextBlock>
-                    <TextBox PlaceholderText="Ej. Práctica de interfaces" CornerRadius="10" Padding="14,10"
+                    <TextBox x:Name="input_titulo" PlaceholderText="Ej. Práctica de interfaces" CornerRadius="10" Padding="14,10"
                              HorizontalAlignment="Stretch"/>
                 </StackPanel>
 
@@ -85,7 +85,7 @@
                         <Run Text="ASIGNATURA"/><Run Text=" *" Foreground="#FF7FD8E6"/>
                     </TextBlock>
                     <TextBox PlaceholderText="Ej. SOM" CornerRadius="10" Padding="14,10"
-                             HorizontalAlignment="Stretch" x:Name="Añadir_valor_asig"/>
+                             HorizontalAlignment="Stretch" x:Name="input_asignatura"/>                             <!--Bloque Asignatura-->
                 </StackPanel>
             </Grid>
 
@@ -101,10 +101,10 @@
                         <FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE787;" FontSize="11"
                                   Foreground="#FFD6D3F5" VerticalAlignment="Center"/>
                         <TextBlock FontSize="11" FontWeight="Bold" Foreground="#FFD6D3F5" VerticalAlignment="Center">
-                            <Run Text="FECHA DE INICIO"/><Run Text=" *" Foreground="#FF7FD8E6"/>
+                            <Run Text="FECHA DE INICIO"/><Run Text=" *" Foreground="#FF7FD8E6"/>                            <!--Bloque Fecha Inicio-->
                         </TextBlock>
                     </StackPanel>
-                    <CalendarDatePicker PlaceholderText="dd/mm/aaaa" CornerRadius="10" Padding="14,8"
+                    <CalendarDatePicker x:Name="input_fecha_inicio" PlaceholderText="dd/mm/aaaa" CornerRadius="10" Padding="14,8"
                                         HorizontalAlignment="Stretch" MinHeight="44"/>
                 </StackPanel>
 
@@ -112,11 +112,11 @@
                     <StackPanel Orientation="Horizontal" Spacing="7">
                         <FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE121;" FontSize="11"
                                   Foreground="#FFD6D3F5" VerticalAlignment="Center"/>
-                        <TextBlock FontSize="11" FontWeight="Bold" Foreground="#FFD6D3F5" VerticalAlignment="Center">
+                        <TextBlock FontSize="11" FontWeight="Bold" Foreground="#FFD6D3F5" VerticalAlignment="Center"> <!--Bloque Fecha Entrega-->
                             <Run Text="FECHA DE ENTREGA"/><Run Text=" *" Foreground="#FF7FD8E6"/>
                         </TextBlock>
                     </StackPanel>
-                    <CalendarDatePicker PlaceholderText="dd/mm/aaaa" CornerRadius="10" Padding="14,8"
+                    <CalendarDatePicker x:Name="input_fecha_entrega" PlaceholderText="dd/mm/aaaa" CornerRadius="10" Padding="14,8"
                                         HorizontalAlignment="Stretch" MinHeight="44"/>
                 </StackPanel>
             </Grid>
@@ -125,8 +125,8 @@
             <StackPanel Grid.Row="3" Spacing="8" Margin="0,0,0,16">
                 <TextBlock Text="ENLACE DE REFERENCIA" FontSize="11" FontWeight="Bold" Foreground="#FFD6D3F5"/>
                 <Grid>
-                    <TextBox PlaceholderText="https://..." CornerRadius="10" Padding="42,10,14,10"
-                             HorizontalAlignment="Stretch"/>
+                    <TextBox x:Name="input_url" PlaceholderText="https://..." CornerRadius="10" Padding="42,10,14,10" 
+                             HorizontalAlignment="Stretch"/>                                                                <!--Bloque URL-->
                     <FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE71B;" FontSize="13"
                               Foreground="#FFB4B0E0" HorizontalAlignment="Left" VerticalAlignment="Center"
                               Margin="15,0,0,0" IsHitTestVisible="False"/>
@@ -148,9 +148,9 @@
                     </StackPanel>
                 </Grid>
 
-                <TextBox Grid.Row="1" AcceptsReturn="True" TextWrapping="Wrap" CornerRadius="10" Padding="16,14"
+                <TextBox x:Name="input_descripcion" Grid.Row="1" AcceptsReturn="True" TextWrapping="Wrap" CornerRadius="10" Padding="16,14"
                          VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
-                         PlaceholderText="Escribe aquí todas las instrucciones, requisitos o notas detalladas sobre la entrega..."/>
+                         PlaceholderText="Escribe aquí todas las instrucciones, requisitos o notas detalladas sobre la entrega..."/>                    <!--Bloque Descripcion-->
             </Grid>
 
             <!-- Fila 5: Separador + botones -->
@@ -161,7 +161,7 @@
                             Background="#26FFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1"
                             Foreground="White" FontWeight="SemiBold" Click="Cerrar_Click"/>
                     <Button Padding="24,10" CornerRadius="10" Background="White" BorderThickness="0"
-                            Foreground="#FF1B1E4B" FontWeight="SemiBold">
+                            Foreground="#FF1B1E4B" FontWeight="SemiBold" Click="BotonAñadir_Click">      <!--Boton añadir-->
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE73E;" FontSize="13"
                                       Foreground="#FF1B1E4B" VerticalAlignment="Center"/>

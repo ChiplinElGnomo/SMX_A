@@ -1,21 +1,10 @@
 ﻿using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
+using SMX_A.Models;
 using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+
+
 
 namespace SMX_A.Ventanas.Modales
 {
@@ -29,6 +18,44 @@ namespace SMX_A.Ventanas.Modales
         private void Cerrar_Click(object sender, RoutedEventArgs e)
         {
             Cerrar?.Invoke(this, EventArgs.Empty);
+        }
+
+        private async void BotonAñadir_Click(object sender, RoutedEventArgs e)
+        {
+            System.Diagnostics.Debug.WriteLine("1. Click recibido");
+
+            if (string.IsNullOrWhiteSpace(input_titulo.Text) ||
+                input_fecha_inicio.Date == null ||
+                input_fecha_entrega.Date == null)
+            {
+                System.Diagnostics.Debug.WriteLine("2. Validación fallida");
+                return;
+            }
+
+            
+            var actividad = new Actividad
+            {
+                Titulo = input_titulo.Text,
+                Asignatura = input_asignatura.Text,
+                Descripcion = input_descripcion.Text,
+                Url = input_url.Text,
+                FechaInicio = input_fecha_inicio.Date.Value.UtcDateTime,
+                FechaEntrega = input_fecha_entrega.Date.Value.UtcDateTime
+            };
+
+            System.Diagnostics.Debug.WriteLine("3. Llamando a SubirActividadAsync");
+            bool ok = await Firebasethings.SubirActividadAsync("activities", actividad);
+            System.Diagnostics.Debug.WriteLine($"4. Resultado: {ok}");
+
+            // Reaccionar
+            if (ok)
+            {
+                Cerrar?.Invoke(this, EventArgs.Empty);
+            }
+            else
+            {
+                Console.WriteLine("Ha habido un error inesperado");
+            }
         }
     }
 }
