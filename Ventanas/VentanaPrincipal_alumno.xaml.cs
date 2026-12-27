@@ -5,6 +5,7 @@ using SMX_A.Models;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Threading.Tasks;
 using Windows.UI;
 
 
@@ -13,16 +14,33 @@ namespace SMX_A.Ventanas
 {
     public sealed partial class VentanaPrincipal_alumno : Window
     {
+        // Cada cuánto se vuelve a descargar la lista. Cada descarga gasta lecturas de la cuota de Firestore
+        // (una por actividad), así que no conviene bajarlo mucho. Cámbialo aquí si hace falta.
+        private static readonly TimeSpan IntervaloRefresco = TimeSpan.FromSeconds(60);
+
+        private readonly DispatcherTimer _temporizador = new DispatcherTimer();
+
         public VentanaPrincipal_alumno()
         {
             this.InitializeComponent();
-            CargarActividades();
+            _ = CargarActividades();
             VentanaModal.Cerrar += Modal_Cerrar;
 
-           
+            // Polling: el temporizador "suena" cada IntervaloRefresco y ejecuta Temporizador_Tick
+            _temporizador.Interval = IntervaloRefresco;
+            _temporizador.Tick += Temporizador_Tick;
+            _temporizador.Start();
+
+            // Al cerrar la ventana paramos el temporizador, para que no siga descargando en segundo plano
+            this.Closed += (s, e) => _temporizador.Stop();
         }
 
-        private async void CargarActividades()
+        private async void Temporizador_Tick(object? sender, object e)
+        {
+            await CargarActividades();
+        }
+
+        private async Task CargarActividades()
         {
             try
             {

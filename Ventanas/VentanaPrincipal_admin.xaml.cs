@@ -1,10 +1,11 @@
-using Microsoft.UI.Xaml;
+﻿using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using SMX_A.Models;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Threading.Tasks;
 using Windows.UI;
 
 
@@ -16,18 +17,29 @@ namespace SMX_A.Ventanas
         public VentanaPrincipal_admin()
         {
             this.InitializeComponent();
-            CargarActividades();
+            _ = CargarActividades(borrarCaducadas: true); // descarga inicial (sin esperar: el constructor no puede usar await) y limpieza de actividades caducadas
             VentanaModal.Cerrar += Modal_Cerrar;
             Modal_Añadir.Cerrar += Modal_Cerrar;
+            Modal_Añadir.ActividadAñadida += Modal_ActividadAñadida; // cuando la modal avisa de que se subió una actividad, recargamos la lista
 
 
         }
 
-        private async void CargarActividades()
+        // Descarga las actividades de Firestore y las muestra en el GridView.
+        // Se usa al iniciar la ventana y tras añadir una actividad nueva.
+        // Como siempre REEMPLAZA el ItemsSource entero por la lista recién descargada, no hay duplicados.
+        private async Task CargarActividades(bool borrarCaducadas = false)
         {
             try
             {
                 List<Actividad> listaActividades = await Firebasethings.DownloadPacket("activities");
+
+                // Solo al iniciar la app: borra de Firestore las actividades cuya fecha de entrega ya pasó
+                if (borrarCaducadas)
+                {
+                    listaActividades = await Firebasethings.BorrarCaducadasAsync("activities", listaActividades);
+                }
+
                 GridActividades.ItemsSource = listaActividades;
             }
             catch (Exception ex)
@@ -72,6 +84,31 @@ namespace SMX_A.Ventanas
             }
         }
 
+
+        // Opción "Eliminar" del menú contextual: borra la actividad de Firestore y recarga la lista
+        private async void Eliminar_Click(object sender, RoutedEventArgs e)
+        {
+            // La actividad llega en el Tag del botón del menú (ver XAML: Tag="{x:Bind}")
+            if (sender is MenuFlyoutItem opcion && opcion.Tag is Actividad actividad)
+            {
+                bool ok = await Firebasethings.BorrarActividadAsync("activities", actividad.Id ?? "");
+
+                if (ok)
+                {
+                    await CargarActividades(); // volvemos a descargar para mostrar solo las que quedan
+                }
+                else
+                {
+                    Debug.WriteLine("No se pudo eliminar la actividad");
+                }
+            }
+        }
+
+        // Reacción al evento ActividadAñadida de la modal: volver a descargar y mostrar la lista
+        private async void Modal_ActividadAñadida(object? sender, EventArgs e)
+        {
+            await CargarActividades();
+        }
 
         private void Modal_Cerrar(object? sender, EventArgs e)
         {

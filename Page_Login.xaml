@@ -8,22 +8,64 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid  Background="Coral" >
-        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="120">
-            <StackPanel> <!--Panel contenedor para elementos de usuario -->
-                <TextBlock TextAlignment="Center">Usuario</TextBlock>
-                <TextBox x:Name="TextBox_user_login"></TextBox>
+    <Page.Resources>
+        <!-- Campos de texto oscuros y translúcidos (mismos que en la modal de añadir) -->
+        <SolidColorBrush x:Key="TextControlBackground" Color="#4D14163A"/>
+        <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#6614163A"/>
+        <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#8014163A"/>
+        <SolidColorBrush x:Key="TextControlBorderBrush" Color="#26FFFFFF"/>
+        <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#40FFFFFF"/>
+        <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#FF7FD8E6"/>
+        <SolidColorBrush x:Key="TextControlForeground" Color="White"/>
+        <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="White"/>
+        <SolidColorBrush x:Key="TextControlForegroundFocused" Color="White"/>
+
+        <!-- Botón principal blanco con texto azul oscuro, también al pasar el ratón y al pulsar -->
+        <SolidColorBrush x:Key="ButtonBackground" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FFE6E6FA"/>
+        <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#FFD6D3F5"/>
+        <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#40FFFFFF"/>
+        <SolidColorBrush x:Key="ButtonForeground" Color="#FF1B1E4B"/>
+        <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FF1B1E4B"/>
+        <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#FF1B1E4B"/>
+        <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#80FFFFFF"/>
+        <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent"/>
+        <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent"/>
+        <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent"/>
+        <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="Transparent"/>
+    </Page.Resources>
+
+    <!-- Fondo: mismo degradado que la ventana principal -->
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#FF1B1E4B" Offset="0.0"/>
+                <GradientStop Color="#FF4B4A92" Offset="0.5"/>
+                <GradientStop Color="#FF9A78C8" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <!-- Panel de cristal, igual que el contenedor de la ventana principal -->
+        <Border HorizontalAlignment="Center" VerticalAlignment="Center" Width="340"
+                Background="#17FFFFFF" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="16"
+                Padding="32,30,32,30">
+            <StackPanel>
+                <StackPanel> <!--Panel contenedor para elementos de usuario -->
+                    <TextBlock FontSize="11" FontWeight="Bold" Foreground="#FFD6D3F5" Margin="0,0,0,8">USUARIO</TextBlock>
+                    <TextBox x:Name="TextBox_user_login" CornerRadius="10" Padding="14,10" HorizontalAlignment="Stretch"></TextBox>
+                </StackPanel>
+                <StackPanel Margin="0,20,0,0"> <!--Panel contenedor para elementos de contraseña -->
+                    <TextBlock FontSize="11" FontWeight="Bold" Foreground="#FFD6D3F5" Margin="0,0,0,8">CONTRASEÑA</TextBlock>
+                    <PasswordBox x:Name="TextBox_pass_login" CornerRadius="10" Padding="14,10" HorizontalAlignment="Stretch"></PasswordBox>
+                </StackPanel>
+                <StackPanel Margin="0,30,0,0">
+                    <Button x:Name="btn_login" Click="BtnIniciarSesion_Click" HorizontalAlignment="Stretch" Padding="24,10" CornerRadius="10" FontWeight="SemiBold">Iniciar Sesión</Button> <!--Bloque para boton de iniciar sesion-->
+                </StackPanel>
+                <!--Bloque para mensaje de error: Estados.Mostrar_Estado le pone el color de fondo y el texto-->
+                <StackPanel Margin="0,20,0,0" Visibility="Collapsed" MinHeight="50" x:Name="ventana_ayuda_login" CornerRadius="10" Padding="12,10">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" TextWrapping="Wrap" ></TextBlock>
+                </StackPanel>
             </StackPanel>
-            <StackPanel Margin="0,20,0,0"> <!--Panel contenedor para elementos de contraseña -->
-                <TextBlock TextAlignment="Center">Contraseña</TextBlock>
-                <PasswordBox x:Name="TextBox_pass_login"></PasswordBox>
-            </StackPanel>
-            <StackPanel Margin="0,30,0,0" HorizontalAlignment="Center">
-                <Button x:Name="btn_login" Click="BtnIniciarSesion_Click">Iniciar Sesión</Button> <!--Bloque para boton de iniciar sesion-->
-            </StackPanel>
-            <StackPanel Margin="0,20,0,0" Visibility="Collapsed" MaxWidth="200" MinHeight="50" x:Name="ventana_ayuda_login">
-                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" TextWrapping="Wrap" ></TextBlock> <!--Bloque para mensaje de error -->
-            </StackPanel>
-        </StackPanel>
+        </Border>
     </Grid>
 </Page>

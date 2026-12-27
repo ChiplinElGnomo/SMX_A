@@ -11,6 +11,7 @@ namespace SMX_A.Ventanas.Modales
     public sealed partial class Modal_Añadir : UserControl
     {
         public event EventHandler? Cerrar;
+        public event EventHandler? ActividadAñadida; // se lanza cuando la actividad se ha subido correctamente
         public Modal_Añadir()
         {
             InitializeComponent();
@@ -50,6 +51,7 @@ namespace SMX_A.Ventanas.Modales
             // Reaccionar
             if (ok)
             {
+                ActividadAñadida?.Invoke(this, EventArgs.Empty); // avisa a la ventana para que recargue la lista
                 Cerrar?.Invoke(this, EventArgs.Empty);
             }
             else

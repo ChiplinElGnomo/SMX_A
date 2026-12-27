@@ -7,6 +7,7 @@ namespace SMX_A.Models
 {
     public class Actividad
     {
+        public string? Id { get; set; } // ID del documento en Firestore (lo necesitamos para poder borrarla)
         public string? Titulo { get; set; }
         public string? Asignatura { get; set; }
         public string? Url { get; set; }

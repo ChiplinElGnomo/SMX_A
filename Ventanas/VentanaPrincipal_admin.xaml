@@ -86,7 +86,7 @@
                                 <Button.ContextFlyout>
                                     <MenuFlyout>
                                         <MenuFlyoutItem Text="Editar"></MenuFlyoutItem>
-                                        <MenuFlyoutItem Text="Eliminar"></MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="Eliminar" Tag="{x:Bind}" Click="Eliminar_Click"></MenuFlyoutItem>
                                     </MenuFlyout>
                                 </Button.ContextFlyout>
                                 <Border CornerRadius="12" Background="#24FFFFFF" BorderBrush="{x:Bind ColorBorde}" BorderThickness="1.7" PointerEntered="BotonActividad_PointerEntered" PointerExited="BotonActividad_PointerExited">
