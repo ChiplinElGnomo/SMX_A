@@ -48,25 +48,25 @@
                     <!-- Pestañas -->
                     <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="32" VerticalAlignment="Center">
 
-                        <Button Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,32,0">
+                        <Button x:Name="Pestana_Actividades" Click="Pestana_Click" Tag="Actividades" Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,32,0">
                             <StackPanel>
-                                <TextBlock Text="Actividades" FontSize="16" FontWeight="SemiBold" Foreground="#F4F1FB" Margin="0,0,0,8"/>
-                                <Rectangle Height="3" Fill="#FF9DBB" RadiusX="1.5" RadiusY="1.5"/>
+                                <TextBlock x:Name="Texto_Actividades" Text="Actividades" FontSize="16" FontWeight="SemiBold" Foreground="#F4F1FB" Margin="0,0,0,8"/>
+                                <Rectangle x:Name="Linea_Actividades" Height="3" Fill="#FF9DBB" RadiusX="1.5" RadiusY="1.5"/>
                             </StackPanel>
                         </Button>
 
 
-                        <Button Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,32,0">
+                        <Button x:Name="Pestana_Examenes" Click="Pestana_Click" Tag="Examenes" Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,32,0">
                             <StackPanel  Background="Transparent">
-                                <TextBlock Text="Examenes" FontSize="16" FontWeight="Medium" Foreground="#B4B8D6" Margin="0,0,0,8"/>
-                                <Rectangle Height="3" Fill="Transparent" RadiusX="1.5" RadiusY="1.5"/>
+                                <TextBlock x:Name="Texto_Examenes" Text="Examenes" FontSize="16" FontWeight="Medium" Foreground="#B4B8D6" Margin="0,0,0,8"/>
+                                <Rectangle x:Name="Linea_Examenes" Height="3" Fill="Transparent" RadiusX="1.5" RadiusY="1.5"/>
                             </StackPanel>
                         </Button>
 
-                        <Button Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,32,0">
+                        <Button x:Name="Pestana_Proyectos" Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,32,0">
                             <StackPanel  Background="Transparent">
-                                <TextBlock Text="Proyectos" FontSize="16" FontWeight="Medium" Foreground="#B4B8D6" Margin="0,0,0,8"/>
-                                <Rectangle Height="3" Fill="Transparent" RadiusX="1.5" RadiusY="1.5"/>
+                                <TextBlock x:Name="Texto_Proyectos" Text="Proyectos" FontSize="16" FontWeight="Medium" Foreground="#B4B8D6" Margin="0,0,0,8"/>
+                                <Rectangle x:Name="Linea_Proyectos" Height="3" Fill="Transparent" RadiusX="1.5" RadiusY="1.5"/>
                             </StackPanel>
                         </Button>
 
@@ -97,10 +97,37 @@
                     </GridView.ItemTemplate>
 
                 </GridView>
+
+                <!-- GridView para los exámenes (misma apariencia; se muestra al elegir la pestaña Examenes) -->
+                <GridView x:Name="GridExamenes" Visibility="Collapsed" Grid.Row="1" SelectionMode="None" Padding="12" Margin="12">
+                    <GridView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsWrapGrid Orientation="Horizontal" MaximumRowsOrColumns="-1" />
+                        </ItemsPanelTemplate>
+                    </GridView.ItemsPanel>
+                    <GridView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Examen" x:Name="template_examen">
+                            <Button x:Name="Btn_examen" Width="176" Height="96" CornerRadius="12" Margin="6,6,6,6" Padding="0" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Click="Examen_Button_Click">
+                                <Button.ContextFlyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Eliminar" Tag="{x:Bind}" Click="EliminarExamen_Click"></MenuFlyoutItem>
+                                    </MenuFlyout>
+                                </Button.ContextFlyout>
+                                <Border CornerRadius="12" Background="#24FFFFFF" BorderBrush="{x:Bind ColorBorde}" BorderThickness="1.7" PointerEntered="BotonActividad_PointerEntered" PointerExited="BotonActividad_PointerExited">
+                                    <TextBlock Text="{x:Bind Asignatura}" FontSize="20" FontWeight="Bold" Foreground="#F4F1FB" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Button>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+
+                </GridView>
             </Grid>
         </Border>
         <Grid x:Name="Contenedor_Modal_Actividad" Visibility="Collapsed">
             <modales:ModalActividad x:Name="VentanaModal" HorizontalAlignment="Center" VerticalAlignment="Center"></modales:ModalActividad>
+        </Grid>
+        <Grid x:Name="Contenedor_Modal_Examen" Visibility="Collapsed">
+            <modales:ModalExamen x:Name="VentanaModalExamen" HorizontalAlignment="Center" VerticalAlignment="Center"></modales:ModalExamen>
         </Grid>
         <Grid x:Name="Contenedor_Modal_Añadir" Visibility="Collapsed">
             <modales:Modal_Añadir x:Name="Modal_Añadir" HorizontalAlignment="Center" VerticalAlignment="Center"></modales:Modal_Añadir>

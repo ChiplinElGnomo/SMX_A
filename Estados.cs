@@ -40,7 +40,8 @@ namespace SMX_A
 
         // ---- Informativos ----
         ActividadAnadida = 201,
-        ActividadEliminada = 202
+        ActividadEliminada = 202,
+        ExamenEliminado = 203
     }
 
     // Lo que sabemos de cada código: el mensaje para el usuario y su gravedad
@@ -60,9 +61,9 @@ namespace SMX_A
             [CodigoEstado.SinPermisos] = new InfoEstado("No tienes permisos para realizar esta acción.", Gravedad.Error),
             [CodigoEstado.CuotaExcedida] = new InfoEstado("Se ha superado el límite de uso de la base de datos. Inténtalo más tarde.", Gravedad.Error),
             [CodigoEstado.ServidorNoDisponible] = new InfoEstado("El servidor no está disponible en este momento. Inténtalo más tarde.", Gravedad.Error),
-            [CodigoEstado.DescargaFallida] = new InfoEstado("No se pudieron descargar las actividades.", Gravedad.Error),
+            [CodigoEstado.DescargaFallida] = new InfoEstado("No se pudieron descargar los datos.", Gravedad.Error),
             [CodigoEstado.SubidaFallida] = new InfoEstado("No se pudo añadir la actividad.", Gravedad.Error),
-            [CodigoEstado.BorradoFallido] = new InfoEstado("No se pudo eliminar la actividad.", Gravedad.Error),
+            [CodigoEstado.BorradoFallido] = new InfoEstado("No se pudo eliminar el elemento.", Gravedad.Error),
             [CodigoEstado.EnlaceNoAbierto] = new InfoEstado("No se pudo abrir el enlace en el navegador.", Gravedad.Error),
             [CodigoEstado.ErrorDesconocido] = new InfoEstado("Ha ocurrido un error inesperado.", Gravedad.Error),
 
@@ -77,6 +78,7 @@ namespace SMX_A
             // Informativos
             [CodigoEstado.ActividadAnadida] = new InfoEstado("Actividad añadida correctamente.", Gravedad.Informacion),
             [CodigoEstado.ActividadEliminada] = new InfoEstado("Actividad eliminada correctamente.", Gravedad.Informacion),
+            [CodigoEstado.ExamenEliminado] = new InfoEstado("Examen eliminado correctamente.", Gravedad.Informacion),
         };
 
         // Devuelve la información de un código. Si por error se pide uno que no está en la tabla, devuelve el error desconocido.
