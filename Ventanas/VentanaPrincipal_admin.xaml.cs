@@ -203,8 +203,8 @@ namespace SMX_A.Ventanas
                 VentanaModal.TextTitulo.Text = actividad.Titulo ?? "";
                 VentanaModal.TextAsignatura.Text = actividad.Asignatura ?? "";
                 VentanaModal.TextUrl.Text = actividad.Url ?? "";
-                VentanaModal.TextFechaIni.Text = actividad.FechaInicio.ToString("dd/MM/d");
-                VentanaModal.TextFechaEnt.Text = actividad.FechaEntrega.ToString("dd/MM/d");
+                VentanaModal.TextFechaIni.Text = actividad.FechaInicio.ToString("dd/MM/yyyy");
+                VentanaModal.TextFechaEnt.Text = actividad.FechaEntrega.ToString("dd/MM/yyyy");
                 VentanaModal.TextDescripcion.Text = actividad.Descripcion ?? "";
 
                 Contenedor_Modal_Actividad.Visibility = Visibility.Visible;

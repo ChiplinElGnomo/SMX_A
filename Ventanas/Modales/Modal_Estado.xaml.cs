@@ -70,17 +70,11 @@ namespace SMX_A.Ventanas.Modales
             Visibility = Visibility.Visible;
         }
 
-        // El botón usa los colores de sus recursos (ver XAML). Cambiamos el color de esos pinceles para que combine con la gravedad.
+        // Pintamos el botón directamente con los colores de la gravedad (el estilo global de Button respeta Background y Foreground).
         private void AplicarColorBoton(Color fondo, Color texto)
         {
-            foreach (string clave in new[] { "ButtonBackground", "ButtonBackgroundPointerOver", "ButtonBackgroundPressed" })
-            {
-                ((SolidColorBrush)Resources[clave]).Color = fondo;
-            }
-            foreach (string clave in new[] { "ButtonForeground", "ButtonForegroundPointerOver", "ButtonForegroundPressed" })
-            {
-                ((SolidColorBrush)Resources[clave]).Color = texto;
-            }
+            BotonAceptar.Background = new SolidColorBrush(fondo);
+            BotonAceptar.Foreground = new SolidColorBrush(texto);
         }
 
         private void Aceptar_Click(object sender, RoutedEventArgs e)

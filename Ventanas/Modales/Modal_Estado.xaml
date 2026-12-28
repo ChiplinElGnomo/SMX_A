@@ -8,19 +8,6 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <UserControl.Resources>
-        <!-- Colores del botón. Empiezan en rojo, pero el código los cambia según la gravedad (Mostrar). -->
-        <SolidColorBrush x:Key="ButtonBackground" Color="#FFE5484D"/>
-        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FFE5484D"/>
-        <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#FFE5484D"/>
-        <SolidColorBrush x:Key="ButtonForeground" Color="White"/>
-        <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="White"/>
-        <SolidColorBrush x:Key="ButtonForegroundPressed" Color="White"/>
-        <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent"/>
-        <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent"/>
-        <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent"/>
-    </UserControl.Resources>
-
     <!-- Fondo oscuro que atenúa lo que hay detrás y bloquea los clics mientras el mensaje está abierto -->
     <Grid x:Name="Fondo" Background="#99000000">
 
@@ -52,7 +39,7 @@
                 <StackPanel Grid.Row="1" Padding="24,22,24,22" Spacing="22">
                     <TextBlock x:Name="Mensaje" FontSize="14" Foreground="#FFF4F1FB" TextWrapping="Wrap"/>
                     <Button x:Name="BotonAceptar" Content="Aceptar" HorizontalAlignment="Right"
-                            Padding="28,9" CornerRadius="10" FontWeight="SemiBold" Click="Aceptar_Click"/>
+                            Padding="28,9" CornerRadius="10" FontWeight="SemiBold" BorderThickness="0" Click="Aceptar_Click"/>
                 </StackPanel>
             </Grid>
         </Border>

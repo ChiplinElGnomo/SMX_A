@@ -161,7 +161,7 @@
                     <Button Content="Cancelar" Padding="24,10" CornerRadius="10"
                             Background="#26FFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1"
                             Foreground="White" FontWeight="SemiBold" Click="Cerrar_Click"/>
-                    <Button Padding="24,10" CornerRadius="10" Background="White" BorderThickness="0"
+                    <Button x:Name="btn_confirmar" Padding="24,10" CornerRadius="10" Background="White" BorderThickness="0"
                             Foreground="#FF1B1E4B" FontWeight="SemiBold" Click="BotonAñadir_Click">      <!--Boton añadir-->
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE73E;" FontSize="13"

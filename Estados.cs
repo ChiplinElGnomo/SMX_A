@@ -38,6 +38,7 @@ namespace SMX_A
         FaltanDatosActividad = 104,
         EnlaceNoValido = 105,
         FaltanDatosExamen = 106,
+        FechasIncoherentes = 107,
 
         // ---- Informativos ----
         ActividadAnadida = 201,
@@ -76,6 +77,7 @@ namespace SMX_A
             [CodigoEstado.FaltanDatosActividad] = new InfoEstado("Rellena al menos el título y las dos fechas.", Gravedad.Advertencia),
 
             [CodigoEstado.FaltanDatosExamen] = new InfoEstado("Rellena al menos la asignatura y la fecha.", Gravedad.Advertencia),
+            [CodigoEstado.FechasIncoherentes] = new InfoEstado("La fecha de entrega no puede ser anterior a la fecha de inicio.", Gravedad.Advertencia),
             [CodigoEstado.EnlaceNoValido] = new InfoEstado("El enlace de esta actividad está vacío o no es válido.", Gravedad.Advertencia),
 
             // Informativos

@@ -24,18 +24,21 @@ namespace SMX_A.Ventanas.Modales
 
         private async void BotonAñadir_Click(object sender, RoutedEventArgs e)
         {
-            System.Diagnostics.Debug.WriteLine("1. Click recibido");
-
             if (string.IsNullOrWhiteSpace(input_titulo.Text) ||
                 input_fecha_inicio.Date == null ||
                 input_fecha_entrega.Date == null)
             {
-                System.Diagnostics.Debug.WriteLine("2. Validación fallida");
                 ModalEstado.Mostrar(CodigoEstado.FaltanDatosActividad);
                 return;
             }
 
-            
+            // La entrega no puede ser antes del inicio
+            if (input_fecha_entrega.Date.Value.Date < input_fecha_inicio.Date.Value.Date)
+            {
+                ModalEstado.Mostrar(CodigoEstado.FechasIncoherentes);
+                return;
+            }
+
             var actividad = new Actividad
             {
                 Titulo = input_titulo.Text,
@@ -46,13 +49,21 @@ namespace SMX_A.Ventanas.Modales
                 FechaEntrega = input_fecha_entrega.Date.Value.UtcDateTime
             };
 
-            System.Diagnostics.Debug.WriteLine("3. Llamando a SubirActividadAsync");
+            btn_confirmar.IsEnabled = false; // evita pulsar dos veces y crear la actividad duplicada mientras sube
             Resultado resultado = await Firebasethings.SubirActividadAsync("activities", actividad);
-            System.Diagnostics.Debug.WriteLine($"4. Resultado: {resultado.Ok}");
+            btn_confirmar.IsEnabled = true;
 
             // Reaccionar
             if (resultado.Ok)
             {
+                // Vaciamos el formulario para que, al abrirlo otra vez, esté limpio
+                input_titulo.Text = "";
+                input_asignatura.Text = "";
+                input_descripcion.Text = "";
+                input_url.Text = "";
+                input_fecha_inicio.Date = null;
+                input_fecha_entrega.Date = null;
+
                 ActividadAñadida?.Invoke(this, EventArgs.Empty); // avisa a la ventana para que recargue la lista
                 Cerrar?.Invoke(this, EventArgs.Empty);
             }

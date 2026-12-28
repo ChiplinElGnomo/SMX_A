@@ -26,6 +26,7 @@
                 <Setter Property="BorderThickness" Value="1"/>
                 <Setter Property="CornerRadius" Value="8"/>
                 <Setter Property="Padding" Value="14,8"/>
+                <Setter Property="UseSystemFocusVisuals" Value="True"/> <!-- recuadro al navegar con teclado (Tab) -->
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
@@ -34,7 +35,7 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}"
                         Padding="{TemplateBinding Padding}"
-                        RenderTransformOrigin="0.5,0.5">
+                        x:Name="Raiz" RenderTransformOrigin="0.5,0.5">
                                 <Border.RenderTransform>
                                     <ScaleTransform x:Name="EscalaBoton"/>
                                 </Border.RenderTransform>
@@ -43,6 +44,7 @@
                                     <VisualStateGroup x:Name="CommonStates">
                                         <VisualState x:Name="Normal">
                                             <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="Raiz" Storyboard.TargetProperty="Opacity" To="1.0" Duration="0:0:0.1"/>
                                                 <DoubleAnimation Storyboard.TargetName="EscalaBoton" Storyboard.TargetProperty="ScaleX" To="1.0" Duration="0:0:0.12"/>
                                                 <DoubleAnimation Storyboard.TargetName="EscalaBoton" Storyboard.TargetProperty="ScaleY" To="1.0" Duration="0:0:0.12"/>
                                             </Storyboard>
@@ -59,6 +61,15 @@
                                             <Storyboard>
                                                 <DoubleAnimation Storyboard.TargetName="EscalaBoton" Storyboard.TargetProperty="ScaleX" To="0.97" Duration="0:0:0.08"/>
                                                 <DoubleAnimation Storyboard.TargetName="EscalaBoton" Storyboard.TargetProperty="ScaleY" To="0.97" Duration="0:0:0.08"/>
+                                            </Storyboard>
+                                        </VisualState>
+
+                                        <!-- Botón desactivado: semitransparente y sin efecto de escala -->
+                                        <VisualState x:Name="Disabled">
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="Raiz" Storyboard.TargetProperty="Opacity" To="0.45" Duration="0:0:0.1"/>
+                                                <DoubleAnimation Storyboard.TargetName="EscalaBoton" Storyboard.TargetProperty="ScaleX" To="1.0" Duration="0:0:0.01"/>
+                                                <DoubleAnimation Storyboard.TargetName="EscalaBoton" Storyboard.TargetProperty="ScaleY" To="1.0" Duration="0:0:0.01"/>
                                             </Storyboard>
                                         </VisualState>
                                     </VisualStateGroup>

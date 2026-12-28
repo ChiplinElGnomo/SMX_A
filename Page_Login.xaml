@@ -21,19 +21,6 @@
         <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="White"/>
         <SolidColorBrush x:Key="TextControlForegroundFocused" Color="White"/>
 
-        <!-- Botón principal blanco con texto azul oscuro, también al pasar el ratón y al pulsar -->
-        <SolidColorBrush x:Key="ButtonBackground" Color="#FFFFFFFF"/>
-        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FFE6E6FA"/>
-        <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#FFD6D3F5"/>
-        <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#40FFFFFF"/>
-        <SolidColorBrush x:Key="ButtonForeground" Color="#FF1B1E4B"/>
-        <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FF1B1E4B"/>
-        <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#FF1B1E4B"/>
-        <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#80FFFFFF"/>
-        <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent"/>
-        <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent"/>
-        <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent"/>
-        <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="Transparent"/>
     </Page.Resources>
 
     <!-- Fondo: mismo degradado que la ventana principal -->
@@ -60,7 +47,8 @@
                     <PasswordBox x:Name="TextBox_pass_login" CornerRadius="10" Padding="14,10" HorizontalAlignment="Stretch"></PasswordBox>
                 </StackPanel>
                 <StackPanel Margin="0,30,0,0">
-                    <Button x:Name="btn_login" Click="BtnIniciarSesion_Click" HorizontalAlignment="Stretch" Padding="24,10" CornerRadius="10" FontWeight="SemiBold">Iniciar Sesión</Button> <!--Bloque para boton de iniciar sesion-->
+                    <Button x:Name="btn_login" Click="BtnIniciarSesion_Click" HorizontalAlignment="Stretch" Padding="24,10" CornerRadius="10" FontWeight="SemiBold"
+                            Background="White" Foreground="#FF1B1E4B" BorderThickness="0">Iniciar Sesión</Button> <!--Bloque para boton de iniciar sesion-->
                 </StackPanel>
             </StackPanel>
         </Border>
