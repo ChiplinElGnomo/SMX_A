@@ -21,6 +21,8 @@ namespace SMX_A.Ventanas
             _ = CargarTodo(borrarCaducadas: true); // descarga inicial de todo (sin esperar: el constructor no puede usar await) y limpieza de actividades caducadas
             VentanaModal.Cerrar += Modal_Cerrar;
             VentanaModalExamen.Cerrar += Modal_Cerrar;
+            ModalAñadirExamen.Cerrar += Modal_Cerrar;
+            ModalAñadirExamen.ExamenAñadido += Modal_ExamenAñadido; // cuando la modal avisa de que se subió un examen, recargamos los exámenes
             Modal_Añadir.Cerrar += Modal_Cerrar;
             Modal_Añadir.ActividadAñadida += Modal_ActividadAñadida; // cuando la modal avisa de que se subió una actividad, recargamos la lista
 
@@ -137,8 +139,9 @@ namespace SMX_A.Ventanas
             GridActividades.Visibility = pestana == Pestana.Actividades ? Visibility.Visible : Visibility.Collapsed;
             GridExamenes.Visibility = pestana == Pestana.Examenes ? Visibility.Visible : Visibility.Collapsed;
 
-            // El botón Añadir solo sirve para actividades (de momento no se pueden añadir exámenes desde la app)
+            // Cada pestaña tiene su botón Añadir: se muestra el de la pestaña activa y se esconde el otro
             btn_añadir.Visibility = pestana == Pestana.Actividades ? Visibility.Visible : Visibility.Collapsed;
+            btn_añadir_examen.Visibility = pestana == Pestana.Examenes ? Visibility.Visible : Visibility.Collapsed;
         }
 
         // Pone en la pestaña activa el texto claro y el subrayado, y en las demás el texto apagado sin subrayado
@@ -181,9 +184,16 @@ namespace SMX_A.Ventanas
             {
                 VentanaModalExamen.TextAsignatura.Text = examen.Asignatura ?? "";
                 VentanaModalExamen.TextFecha.Text = examen.Fecha == DateTime.MinValue ? "Sin fecha" : examen.Fecha.ToString("dd/MM/yyyy");
+                VentanaModalExamen.TextExtraInfo.Text = string.IsNullOrWhiteSpace(examen.ExtraInfo) ? "Sin información extra." : examen.ExtraInfo;
 
                 Contenedor_Modal_Examen.Visibility = Visibility.Visible;
             }
+        }
+
+        // Botón Añadir de la pestaña de exámenes: abre el formulario para añadir un examen
+        private void Anadir_Examen_Click(object sender, RoutedEventArgs e)
+        {
+            Contenedor_Modal_Añadir_Examen.Visibility = Visibility.Visible;
         }
 
         private void Actividad_Button_Click(object sender, RoutedEventArgs e)
@@ -251,6 +261,13 @@ namespace SMX_A.Ventanas
             ModalEstado.Mostrar(CodigoEstado.ActividadAnadida);
         }
 
+        // Reacción al evento ExamenAñadido de la modal: volver a descargar los exámenes
+        private async void Modal_ExamenAñadido(object? sender, EventArgs e)
+        {
+            await CargarExamenes();
+            ModalEstado.Mostrar(CodigoEstado.ExamenAnadido);
+        }
+
         private void Modal_Cerrar(object? sender, EventArgs e)
         {
             if (sender == VentanaModal)
@@ -260,6 +277,10 @@ namespace SMX_A.Ventanas
             else if (sender == VentanaModalExamen)
             {
                 Contenedor_Modal_Examen.Visibility = Visibility.Collapsed;
+            }
+            else if (sender == ModalAñadirExamen)
+            {
+                Contenedor_Modal_Añadir_Examen.Visibility = Visibility.Collapsed;
             }
             else if (sender == Modal_Añadir)
             {

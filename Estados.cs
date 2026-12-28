@@ -37,11 +37,13 @@ namespace SMX_A
         UsuarioYPasswordVacios = 103,
         FaltanDatosActividad = 104,
         EnlaceNoValido = 105,
+        FaltanDatosExamen = 106,
 
         // ---- Informativos ----
         ActividadAnadida = 201,
         ActividadEliminada = 202,
-        ExamenEliminado = 203
+        ExamenEliminado = 203,
+        ExamenAnadido = 204
     }
 
     // Lo que sabemos de cada código: el mensaje para el usuario y su gravedad
@@ -73,11 +75,13 @@ namespace SMX_A
             [CodigoEstado.UsuarioYPasswordVacios] = new InfoEstado("Introduce un usuario y una contraseña.", Gravedad.Advertencia),
             [CodigoEstado.FaltanDatosActividad] = new InfoEstado("Rellena al menos el título y las dos fechas.", Gravedad.Advertencia),
 
+            [CodigoEstado.FaltanDatosExamen] = new InfoEstado("Rellena al menos la asignatura y la fecha.", Gravedad.Advertencia),
             [CodigoEstado.EnlaceNoValido] = new InfoEstado("El enlace de esta actividad está vacío o no es válido.", Gravedad.Advertencia),
 
             // Informativos
             [CodigoEstado.ActividadAnadida] = new InfoEstado("Actividad añadida correctamente.", Gravedad.Informacion),
             [CodigoEstado.ActividadEliminada] = new InfoEstado("Actividad eliminada correctamente.", Gravedad.Informacion),
+            [CodigoEstado.ExamenAnadido] = new InfoEstado("Examen añadido correctamente.", Gravedad.Informacion),
             [CodigoEstado.ExamenEliminado] = new InfoEstado("Examen eliminado correctamente.", Gravedad.Informacion),
         };
 

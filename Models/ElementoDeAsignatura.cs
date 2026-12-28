@@ -22,7 +22,7 @@ namespace SMX_A.Models
                 {
                     "SOM" => Color.FromArgb(255, 0, 180, 255),     // azul cian
                     "MME" => Color.FromArgb(255, 255, 80, 150),    // rosa
-                    "XLPX" => Color.FromArgb(255, 80, 220, 120),   // verde
+                    "XLPX" => Color.FromArgb(255, 230, 60, 220),   // fucsia
                     "SEG" => Color.FromArgb(255, 255, 140, 0),     // naranja
                     "IPO" => Color.FromArgb(255, 160, 90, 255),    // morado
                     "AW" => Color.FromArgb(255, 190, 30, 60),      // granate
@@ -34,7 +34,7 @@ namespace SMX_A.Models
         }
 
         // Color del borde del cuadrado: el color de la asignatura, o gris si no tiene
-        public SolidColorBrush ColorBorde
+        public virtual SolidColorBrush ColorBorde
         {
             get
             {
@@ -43,7 +43,7 @@ namespace SMX_A.Models
         }
 
         // Color del brillo al pasar el ratón: el mismo color pero con transparencia (50 de 255), o un gris suave si no tiene
-        public SolidColorBrush ColorBrillo
+        public virtual SolidColorBrush ColorBrillo
         {
             get
             {

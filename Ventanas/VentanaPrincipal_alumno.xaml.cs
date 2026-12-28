@@ -5,6 +5,7 @@ using SMX_A.Models;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Threading.Tasks;
 using Windows.UI;
 
@@ -100,6 +101,12 @@ namespace SMX_A.Ventanas
                 if (borrarCaducadas)
                 {
                     lista = await Firebasethings.BorrarCaducadasAsync(ColeccionActividades, lista);
+                }
+
+                // Recuperamos qué actividades marcó como hechas este usuario (se guarda en este ordenador)
+                foreach (Actividad actividad in lista)
+                {
+                    actividad.Hecha = ProgresoLocal.EstaHecha(actividad.Id);
                 }
 
                 GridActividades.ItemsSource = lista;
@@ -202,8 +209,35 @@ namespace SMX_A.Ventanas
             {
                 VentanaModalExamen.TextAsignatura.Text = examen.Asignatura ?? "";
                 VentanaModalExamen.TextFecha.Text = examen.Fecha == DateTime.MinValue ? "Sin fecha" : examen.Fecha.ToString("dd/MM/yyyy");
+                VentanaModalExamen.TextExtraInfo.Text = string.IsNullOrWhiteSpace(examen.ExtraInfo) ? "Sin información extra." : examen.ExtraInfo;
 
                 ContenedorModalExamen.Visibility = Visibility.Visible;
+            }
+        }
+
+        // Se ejecuta justo antes de abrirse el menú contextual de una actividad: pone el texto según su estado
+        private void MenuHecha_Opening(object sender, object e)
+        {
+            if (sender is MenuFlyout menu)
+            {
+                foreach (MenuFlyoutItem opcion in menu.Items.OfType<MenuFlyoutItem>())
+                {
+                    if (opcion.Tag is Actividad actividad)
+                    {
+                        opcion.Text = actividad.Hecha ? "Marcar como pendiente" : "Marcar como hecha";
+                    }
+                }
+            }
+        }
+
+        // Opción del menú contextual: alterna la actividad entre hecha y pendiente, y lo guarda en este ordenador
+        private void MarcarHecha_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is MenuFlyoutItem opcion && opcion.Tag is Actividad actividad && actividad.Id is string id)
+            {
+                bool nuevoEstado = !actividad.Hecha;
+                ProgresoLocal.Marcar(id, nuevoEstado);
+                actividad.Hecha = nuevoEstado; // la interfaz se actualiza sola: el cuadrado cambia de color
             }
         }
 

@@ -44,6 +44,8 @@
                     <!--Boton de añadir-->
                     <StackPanel>
                         <Button x:Name="btn_añadir" HorizontalAlignment="Right" Visibility="Visible" Click="Actividad_Button_Click">Añadir</Button>
+                        <!-- Mismo botón para la pestaña de exámenes: solo se ve cuando esa pestaña está activa -->
+                        <Button x:Name="btn_añadir_examen" HorizontalAlignment="Right" Visibility="Collapsed" Click="Anadir_Examen_Click">Añadir</Button>
                     </StackPanel>
                     <!-- Pestañas -->
                     <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="32" VerticalAlignment="Center">
@@ -131,6 +133,10 @@
         </Grid>
         <Grid x:Name="Contenedor_Modal_Añadir" Visibility="Collapsed">
             <modales:Modal_Añadir x:Name="Modal_Añadir" HorizontalAlignment="Center" VerticalAlignment="Center"></modales:Modal_Añadir>
+        </Grid>
+
+        <Grid x:Name="Contenedor_Modal_Añadir_Examen" Visibility="Collapsed">
+            <modales:Modal_Añadir_Examen x:Name="ModalAñadirExamen" HorizontalAlignment="Center" VerticalAlignment="Center"></modales:Modal_Añadir_Examen>
         </Grid>
 
         <!-- Ventana de errores, advertencias e información. Va la última para quedar por delante de todo -->
