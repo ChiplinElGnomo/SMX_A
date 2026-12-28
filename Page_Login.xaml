@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:SMX_A"
+    xmlns:modales="using:SMX_A.Ventanas.Modales"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
@@ -61,11 +62,10 @@
                 <StackPanel Margin="0,30,0,0">
                     <Button x:Name="btn_login" Click="BtnIniciarSesion_Click" HorizontalAlignment="Stretch" Padding="24,10" CornerRadius="10" FontWeight="SemiBold">Iniciar Sesión</Button> <!--Bloque para boton de iniciar sesion-->
                 </StackPanel>
-                <!--Bloque para mensaje de error: Estados.Mostrar_Estado le pone el color de fondo y el texto-->
-                <StackPanel Margin="0,20,0,0" Visibility="Collapsed" MinHeight="50" x:Name="ventana_ayuda_login" CornerRadius="10" Padding="12,10">
-                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" TextWrapping="Wrap" ></TextBlock>
-                </StackPanel>
             </StackPanel>
         </Border>
+
+        <!-- Ventana de errores, advertencias e información. Se muestra con ModalEstado.Mostrar(...) -->
+        <modales:Modal_Estado x:Name="ModalEstado" Visibility="Collapsed"/>
     </Grid>
 </Page>

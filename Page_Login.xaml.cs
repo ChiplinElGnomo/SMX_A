@@ -21,34 +21,32 @@ public sealed partial class Page_Login : Page
 
         if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(password))
         {
-            Estados.Mostrar_Estado(ventana_ayuda_login, Estados.CodigoEstado.EmptySlotError);
+            ModalEstado.Mostrar(CodigoEstado.UsuarioYPasswordVacios);
             return;
         }
         else if (string.IsNullOrWhiteSpace(email))
         {
-            Estados.Mostrar_Estado(ventana_ayuda_login, Estados.CodigoEstado.UserError);
+            ModalEstado.Mostrar(CodigoEstado.UsuarioVacio);
             return;
         }
         else if (string.IsNullOrWhiteSpace(password))
         {
-            Estados.Mostrar_Estado(ventana_ayuda_login, Estados.CodigoEstado.PassError);
+            ModalEstado.Mostrar(CodigoEstado.PasswordVacia);
             return;
         }
         btn_login.IsEnabled = false;
-        bool ok = await Firebasethings.IniciarSesionAsync(email, password);
-        
-        if (ok)
+        Resultado login = await Firebasethings.IniciarSesionAsync(email, password);
+
+        if (login.Ok)
         {
             var Ventana_Principal_Admin = new Ventanas.VentanaPrincipal_admin();
             Ventana_Principal_Admin.Activate();
             MainWindow.VentanaInicial.Close();
-            
-            
         }
         else
         {
-            Estados.Mostrar_Estado(ventana_ayuda_login, Estados.CodigoEstado.ConnectionError);
+            btn_login.IsEnabled = true; // lo reactivamos para poder reintentar
+            ModalEstado.Mostrar(login.Error ?? CodigoEstado.ErrorDesconocido);
         }
-        
     }
 }

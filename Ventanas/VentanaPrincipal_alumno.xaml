@@ -98,6 +98,9 @@
         <Grid x:Name="ContenedorModal" Visibility="Collapsed">
             <modales:ModalActividad x:Name="VentanaModal" HorizontalAlignment="Center" VerticalAlignment="Center"></modales:ModalActividad>
         </Grid>
+
+        <!-- Ventana de errores, advertencias e información. Va la última para quedar por delante de todo -->
+        <modales:Modal_Estado x:Name="ModalEstado" Visibility="Collapsed"/>
     </Grid>
     
 </Window>

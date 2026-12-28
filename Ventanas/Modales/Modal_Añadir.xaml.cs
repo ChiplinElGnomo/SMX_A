@@ -15,6 +15,7 @@ namespace SMX_A.Ventanas.Modales
         public Modal_Añadir()
         {
             InitializeComponent();
+            ModalEstado.AjustarEsquinas(16); // para que el fondo oscuro siga las esquinas redondeadas del formulario
         }
         private void Cerrar_Click(object sender, RoutedEventArgs e)
         {
@@ -30,6 +31,7 @@ namespace SMX_A.Ventanas.Modales
                 input_fecha_entrega.Date == null)
             {
                 System.Diagnostics.Debug.WriteLine("2. Validación fallida");
+                ModalEstado.Mostrar(CodigoEstado.FaltanDatosActividad);
                 return;
             }
 
@@ -45,18 +47,18 @@ namespace SMX_A.Ventanas.Modales
             };
 
             System.Diagnostics.Debug.WriteLine("3. Llamando a SubirActividadAsync");
-            bool ok = await Firebasethings.SubirActividadAsync("activities", actividad);
-            System.Diagnostics.Debug.WriteLine($"4. Resultado: {ok}");
+            Resultado resultado = await Firebasethings.SubirActividadAsync("activities", actividad);
+            System.Diagnostics.Debug.WriteLine($"4. Resultado: {resultado.Ok}");
 
             // Reaccionar
-            if (ok)
+            if (resultado.Ok)
             {
                 ActividadAñadida?.Invoke(this, EventArgs.Empty); // avisa a la ventana para que recargue la lista
                 Cerrar?.Invoke(this, EventArgs.Empty);
             }
             else
             {
-                Console.WriteLine("Ha habido un error inesperado");
+                ModalEstado.Mostrar(resultado.Error ?? CodigoEstado.ErrorDesconocido);
             }
         }
     }

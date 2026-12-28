@@ -105,5 +105,8 @@
         <Grid x:Name="Contenedor_Modal_Añadir" Visibility="Collapsed">
             <modales:Modal_Añadir x:Name="Modal_Añadir" HorizontalAlignment="Center" VerticalAlignment="Center"></modales:Modal_Añadir>
         </Grid>
+
+        <!-- Ventana de errores, advertencias e información. Va la última para quedar por delante de todo -->
+        <modales:Modal_Estado x:Name="ModalEstado" Visibility="Collapsed"/>
     </Grid>
 </Window>

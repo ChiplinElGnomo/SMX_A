@@ -32,7 +32,16 @@ namespace SMX_A.Ventanas
         {
             try
             {
-                List<Actividad> listaActividades = await Firebasethings.DownloadPacket("activities");
+                Resultado<List<Actividad>> descarga = await Firebasethings.DownloadPacket("activities");
+
+                // Si falla, avisamos y dejamos la lista como estaba (no la vaciamos)
+                if (!descarga.Ok)
+                {
+                    ModalEstado.Mostrar(descarga.Error ?? CodigoEstado.ErrorDesconocido);
+                    return;
+                }
+
+                List<Actividad> listaActividades = descarga.Valor ?? new List<Actividad>();
 
                 // Solo al iniciar la app: borra de Firestore las actividades cuya fecha de entrega ya pasó
                 if (borrarCaducadas)
@@ -45,6 +54,7 @@ namespace SMX_A.Ventanas
             catch (Exception ex)
             {
                 Debug.WriteLine(ex.Message);
+                ModalEstado.Mostrar(CodigoEstado.ErrorDesconocido);
             }
         }
 
@@ -91,15 +101,16 @@ namespace SMX_A.Ventanas
             // La actividad llega en el Tag del botón del menú (ver XAML: Tag="{x:Bind}")
             if (sender is MenuFlyoutItem opcion && opcion.Tag is Actividad actividad)
             {
-                bool ok = await Firebasethings.BorrarActividadAsync("activities", actividad.Id ?? "");
+                Resultado resultado = await Firebasethings.BorrarActividadAsync("activities", actividad.Id ?? "");
 
-                if (ok)
+                if (resultado.Ok)
                 {
                     await CargarActividades(); // volvemos a descargar para mostrar solo las que quedan
+                    ModalEstado.Mostrar(CodigoEstado.ActividadEliminada);
                 }
                 else
                 {
-                    Debug.WriteLine("No se pudo eliminar la actividad");
+                    ModalEstado.Mostrar(resultado.Error ?? CodigoEstado.ErrorDesconocido);
                 }
             }
         }
@@ -108,6 +119,7 @@ namespace SMX_A.Ventanas
         private async void Modal_ActividadAñadida(object? sender, EventArgs e)
         {
             await CargarActividades();
+            ModalEstado.Mostrar(CodigoEstado.ActividadAnadida);
         }
 
         private void Modal_Cerrar(object? sender, EventArgs e)

@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="SMX_A.Ventanas.Modales.Modal_Estado"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SMX_A.Ventanas.Modales"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <!-- Colores del botón. Empiezan en rojo, pero el código los cambia según la gravedad (Mostrar). -->
+        <SolidColorBrush x:Key="ButtonBackground" Color="#FFE5484D"/>
+        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FFE5484D"/>
+        <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#FFE5484D"/>
+        <SolidColorBrush x:Key="ButtonForeground" Color="White"/>
+        <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="White"/>
+        <SolidColorBrush x:Key="ButtonForegroundPressed" Color="White"/>
+        <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent"/>
+        <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent"/>
+        <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent"/>
+    </UserControl.Resources>
+
+    <!-- Fondo oscuro que atenúa lo que hay detrás y bloquea los clics mientras el mensaje está abierto -->
+    <Grid x:Name="Fondo" Background="#99000000">
+
+        <Border x:Name="Tarjeta" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center"
+                CornerRadius="16" BorderThickness="2" BorderBrush="#FFE5484D">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF1B1E4B" Offset="0.0"/>
+                    <GradientStop Color="#FF3B3678" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Cabecera con el color de la gravedad: icono y título ("Error 7", "Advertencia", "Información") -->
+                <Border x:Name="Cabecera" Grid.Row="0" Background="#FFE5484D" Padding="22,16" CornerRadius="14,14,0,0">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <FontIcon x:Name="Icono" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Glyph="&#xE783;"
+                                  FontSize="22" Foreground="White" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="Titulo" FontSize="20" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Mensaje y botón -->
+                <StackPanel Grid.Row="1" Padding="24,22,24,22" Spacing="22">
+                    <TextBlock x:Name="Mensaje" FontSize="14" Foreground="#FFF4F1FB" TextWrapping="Wrap"/>
+                    <Button x:Name="BotonAceptar" Content="Aceptar" HorizontalAlignment="Right"
+                            Padding="28,9" CornerRadius="10" FontWeight="SemiBold" Click="Aceptar_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

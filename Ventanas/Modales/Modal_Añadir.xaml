@@ -39,6 +39,7 @@
         <SolidColorBrush x:Key="BotonAnadirFondo" Color="#FFFFFFFF"/>
     </UserControl.Resources>
 
+    <Grid>
     <Border CornerRadius="16" BorderBrush="#33FFFFFF" BorderThickness="1" HorizontalAlignment="Center">
         <Grid HorizontalAlignment="Center" VerticalAlignment="Top" Padding="32,28,32,24" Width="700" Height="740" CornerRadius="16">
             <Grid.Background>
@@ -179,4 +180,8 @@
             </Button>
         </Grid>
     </Border>
+
+    <!-- Mensajes (errores, advertencias) que se abren por delante del formulario -->
+    <local:Modal_Estado x:Name="ModalEstado" Visibility="Collapsed"/>
+    </Grid>
 </UserControl>

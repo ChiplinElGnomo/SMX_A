@@ -37,19 +37,35 @@ namespace SMX_A.Ventanas
 
         private async void Temporizador_Tick(object? sender, object e)
         {
-            await CargarActividades();
+            await CargarActividades(mostrarErrores: false); // en el refresco automático no interrumpimos al alumno con avisos
         }
 
-        private async Task CargarActividades()
+        private async Task CargarActividades(bool mostrarErrores = true)
         {
             try
             {
-                List<Actividad> listaActividades = await Firebasethings.DownloadPacket("activities");
-                GridActividades.ItemsSource = listaActividades;
+                Resultado<List<Actividad>> descarga = await Firebasethings.DownloadPacket("activities");
+
+                // Si falla, dejamos la lista como estaba. Solo avisamos si toca (la primera carga, no el refresco automático)
+                if (!descarga.Ok)
+                {
+                    Debug.WriteLine($"Descarga fallida: {descarga.Error}");
+                    if (mostrarErrores)
+                    {
+                        ModalEstado.Mostrar(descarga.Error ?? CodigoEstado.ErrorDesconocido);
+                    }
+                    return;
+                }
+
+                GridActividades.ItemsSource = descarga.Valor ?? new List<Actividad>();
             }
             catch (Exception ex)
             {
                 Debug.WriteLine(ex.Message);
+                if (mostrarErrores)
+                {
+                    ModalEstado.Mostrar(CodigoEstado.ErrorDesconocido);
+                }
             }
         }
 

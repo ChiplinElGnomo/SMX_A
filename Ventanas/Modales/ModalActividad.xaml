@@ -8,6 +8,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
+    <Grid>
     <Border CornerRadius="16" BorderBrush="#33FFFFFF" BorderThickness="1" HorizontalAlignment="Center">
         <Grid x:Name="ContenedorPrincipal" HorizontalAlignment="Center" VerticalAlignment="Top" Padding="24" Width="700" Height="500" CornerRadius="16">
             <Grid.Background>
@@ -49,7 +50,23 @@
                     </Grid.ColumnDefinitions>
 
                     <!-- Enlace -->
-                    <Border Grid.Column="0" CornerRadius="12" Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1" Padding="12,10">
+                    <!-- El Border de siempre va dentro de un Button transparente: así se puede pulsar (con ratón o teclado) sin cambiar el aspecto -->
+                    <Button Grid.Column="0" Click="Enlace_Click"
+                            HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                            Padding="0" Background="Transparent" BorderThickness="0" CornerRadius="12">
+                        <Button.Resources>
+                            <!-- Quitamos los cambios de color del botón al pasar el ratón o pulsar, para que no altere el diseño -->
+                            <SolidColorBrush x:Key="ButtonBackground" Color="Transparent"/>
+                            <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="Transparent"/>
+                            <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="Transparent"/>
+                            <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="Transparent"/>
+                            <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent"/>
+                            <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent"/>
+                            <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent"/>
+                            <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="Transparent"/>
+                        </Button.Resources>
+                    <Border CornerRadius="12" Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1" Padding="12,10">
                         <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
@@ -68,6 +85,7 @@
                                       Foreground="#FFE6E6FA" VerticalAlignment="Center"/>
                         </Grid>
                     </Border>
+                    </Button>
 
                     <!-- Inicio -->
                     <Border Grid.Column="1" CornerRadius="12" Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1" Padding="12,10">
@@ -123,4 +141,8 @@
             </Button>
         </Grid>
     </Border>
+
+    <!-- Mensajes (errores, advertencias) que se abren por delante de la modal -->
+    <local:Modal_Estado x:Name="ModalEstado" Visibility="Collapsed"/>
+    </Grid>
 </UserControl>
