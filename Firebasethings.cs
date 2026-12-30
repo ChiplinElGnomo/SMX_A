@@ -3,6 +3,7 @@ using Firebase.Auth.Providers;
 using SMX_A.Models;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
@@ -127,11 +128,17 @@ namespace SMX_A
             return Resultado<List<Actividad>>.ConValor(ActivitiesPack);
         }
 
+        // Freno de seguridad: máximo de páginas que pedimos de una colección, por si algo hiciera que el token no terminara nunca.
+        private const int MaxPaginas = 100;
+
         // Pide a Firestore todos los documentos de una colección y devuelve el texto Json en bruto.
         // Lo comparten DownloadPacket (actividades) y DownloadExamenes, para no repetir la petición.
+        // Firestore responde por "páginas" (un trozo de la colección cada vez). Si hay más, la respuesta trae un "nextPageToken"
+        // y hay que volver a pedir con ese token hasta que deje de venir. Aquí juntamos todas las páginas en un solo Json
+        // con la misma forma de siempre ({ "documents": [ ... ] }), así quien lo lee no tiene que enterarse de las páginas.
         private static async Task<Resultado<string>> PedirColeccionAsync(string coleccion)
         {
-            string url = $"https://firestore.googleapis.com/v1/projects/smx-activities-app/databases/(default)/documents/{coleccion}"; //Apuntamos a la url de la base de datos donde estan los datos que queremos
+            string urlBase = $"https://firestore.googleapis.com/v1/projects/smx-activities-app/databases/(default)/documents/{coleccion}"; //Apuntamos a la url de la base de datos donde estan los datos que queremos
             using HttpClient client = new HttpClient(); //Crea una instancia que permite hacer peticiones http
 
             if (Sesion != null && Sesion.User != null)
@@ -140,25 +147,61 @@ namespace SMX_A
                 client.DefaultRequestHeaders.Add("Authorization", $"Bearer {token}"); //Configura el paquete o peticion que se enviara a firebase
             }
 
-            HttpResponseMessage response;
-            try
+            using MemoryStream salida = new MemoryStream();
+            using (Utf8JsonWriter escritor = new Utf8JsonWriter(salida)) //Va escribiendo el Json combinado de todas las páginas
             {
-                response = await client.GetAsync(url); //Hace la peticion, recibe un paquete con los datos y los guarda en response
-            }
-            catch (Exception ex) when (ex is HttpRequestException || ex is TaskCanceledException)
-            {
-                return Resultado<string>.ConError(CodigoEstado.SinConexion);
-            }
+                escritor.WriteStartObject();
+                escritor.WriteStartArray("documents");
 
-            //Si Firestore responde con un error (403, 429, 500...) lo traducimos a un código y no seguimos. Antes esto se leía como "no hay actividades".
-            if (!response.IsSuccessStatusCode)
-            {
-                return Resultado<string>.ConError(Estados.DesdeHttp(response.StatusCode, CodigoEstado.DescargaFallida));
-            }
+                string? tokenPagina = null; //null = pedimos la primera página
+                int paginas = 0;
 
-            string jsonResponse = await response.Content.ReadAsStringAsync(); //Desempaqueta los datos recibidos y los guarda en la variable jsonResponse, que guarda el texto Json en bruto
+                do
+                {
+                    string url = tokenPagina == null ? urlBase : $"{urlBase}?pageToken={Uri.EscapeDataString(tokenPagina)}";
 
-            return Resultado<string>.ConValor(jsonResponse);
+                    HttpResponseMessage response;
+                    try
+                    {
+                        response = await client.GetAsync(url); //Hace la peticion, recibe un paquete con los datos y los guarda en response
+                    }
+                    catch (Exception ex) when (ex is HttpRequestException || ex is TaskCanceledException)
+                    {
+                        return Resultado<string>.ConError(CodigoEstado.SinConexion);
+                    }
+
+                    //Si Firestore responde con un error (403, 429, 500...) lo traducimos a un código y no seguimos. Antes esto se leía como "no hay actividades".
+                    //Si falla a mitad de las páginas también paramos con error: mejor un aviso que una lista incompleta sin decir nada.
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        return Resultado<string>.ConError(Estados.DesdeHttp(response.StatusCode, CodigoEstado.DescargaFallida));
+                    }
+
+                    string jsonPagina = await response.Content.ReadAsStringAsync(); //Desempaqueta los datos recibidos y los guarda en la variable jsonPagina, que guarda el texto Json en bruto
+
+                    using JsonDocument pagina = JsonDocument.Parse(jsonPagina);
+
+                    if (pagina.RootElement.TryGetProperty("documents", out JsonElement documentos))
+                    {
+                        foreach (JsonElement documento in documentos.EnumerateArray())
+                        {
+                            documento.WriteTo(escritor); //Copia el documento tal cual al Json combinado
+                        }
+                    }
+
+                    //Si hay más páginas, Firestore manda el token para pedir la siguiente. Si no viene, ya hemos terminado.
+                    tokenPagina = pagina.RootElement.TryGetProperty("nextPageToken", out JsonElement siguiente)
+                        ? siguiente.GetString()
+                        : null;
+                    paginas++;
+                }
+                while (!string.IsNullOrEmpty(tokenPagina) && paginas < MaxPaginas);
+
+                escritor.WriteEndArray();
+                escritor.WriteEndObject();
+            } //Al cerrar este bloque el escritor termina de volcar todo en "salida"
+
+            return Resultado<string>.ConValor(Encoding.UTF8.GetString(salida.ToArray()));
         }
 
         // Igual que DownloadPacket, pero para exámenes: cada examen tiene Asignatura, Fecha y extra_info
